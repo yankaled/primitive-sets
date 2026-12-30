@@ -1,0 +1,3017 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.94in,headheight=15pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{ink}{RGB}{24,53,84}
+\usepackage[colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink,
+  pdftitle={Extremal sums over primitive and k-primitive sets},pdfauthor={Yan Kaled},
+  pdfsubject={Number theory and extremal combinatorics},bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lo}{P^-}
+\newcommand{\hi}{P^+}
+\newcommand{\vp}{\nu_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\hs}{h_*}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{w_{s,h}}
+\newcommand{\ww}{W_{s,h}}
+\newcommand{\PiS}{\Pi(s,h)}
+\newcommand{\CS}{C(s,h)}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Prb}{\mathbf P}
+\newcommand{\E}{\mathbf E}
+\newcommand{\ch}{\mathcal C}
+\newcommand{\HH}{h_*}
+\newcommand{\dint}{\,dt}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\dd}{\,dt}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\Om}{\Omega}
+\newcommand{\cC}{\mathcal R}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\DeclareMathOperator{\Li}{Li}
+\numberwithin{equation}{section}
+
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=6000
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Extremal sums over primitive and $k$-primitive sets}
+\fancyhead[R]{\small Yan Kaled}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Extremal sums over\par}
+\vspace{3pt}
+{\LARGE\bfseries primitive and $\boldsymbol{k}$-primitive sets\par}
+\vspace{8pt}
+{\large Yan Kaled\par}
+\vspace{3pt}
+{\small Independent Researcher \enspace$\cdot$\enspace 30 December 2026\par}
+\end{center}
+\begin{abstract}
+We determine when the primes maximize the sum of
+$n^{-s}/(\log n+h)$ through every cutoff, for each $h\ge0$.
+For $k$-primitive sets with $k\ge2$ the answer is $s\ge1/k$, whether
+or not the forbidden products allow repetitions. For ordinary primitive
+sets and $s>1$ every maximizer is a whole layer of integers with a fixed
+number of prime factors, counted with multiplicity. We give a finite rule
+for the winning layers. As $s$ decreases to one, a nonconstant periodic
+factor governs the shift at which the primes cease to win. At $s=1$
+the supremum is the larger of one and the prime sum. We determine
+when it is attained, prove sharp stability and find two sharp correction
+terms for sets of large integers.
+\end{abstract}
+
+\section{The prime comparison}\label{intro}
+For an integer $k\ge1$, a set $A\subseteq\{2,3,\ldots\}$ is \emph{$k$-primitive}
+if no member divides a product of one to $k$ distinct other members.
+For \emph{strong} $k$-primitivity the forbidden products may repeat factors.
+At $k=1$ both definitions give the usual primitive sets.
+
+Let $\PP$ be the set of primes. For $s\in\R$, $h\ge0$ and $n\ge2$, write
+\[
+ \wt(n)=\frac{n^{-s}}{\log n+h},\qquad
+ \ww(A)=\sum_{n\in A}\wt(n),\qquad \PiS=\ww(\PP).
+\]
+All logarithms are natural. Say the \emph{prime comparison} holds if
+\begin{equation}\label{cut}
+  \ww(A\cap[2,x])\le\ww(\PP\cap[2,x])
+  \qquad(x\ge2)
+\end{equation}
+for all $A$ in the class. This covers divergent prime sums as well.
+
+Let $\Om(n)$ count prime factors with multiplicity and put
+$\cL_j=\{n\ge1:\Om(n)=j\}$. Each layer with $j\ge1$ is primitive.
+The first two are the primes and the semiprimes, including squares.
+Put $P_j(t)=\sum_{n\in\cL_j}n^{-t}$ for $t>1$. The limiting
+crossing of Lichtman \cite{LT} and the power threshold of Banks
+and Martin \cite{bm} satisfy
+\[
+  \Pi(1,\hs)=1,\qquad P_2(\tau)=P_1(\tau),\qquad
+  \hs=0.803\ldots,\quad 1.140<\tau<1.141.
+\]
+
+\begin{theorem}[Prime comparison]\label{family}
+For either class, \eqref{cut} holds exactly as follows.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Class and exponent & Permitted shifts $h\ge0$\\
+\midrule
+$k\ge2$ & All if $s\ge1/k$, none otherwise\\
+$k=1,\quad s<1$ & None\\
+$k=1,\quad s=1$ & $0\le h\le\hs$\\
+$k=1,\quad 1<s<\tau$ & $0\le h\le H(s)$\\
+$k=1,\quad s\ge\tau$ & All\\
+\bottomrule
+\end{tabular}
+\end{center}
+The function $H$ increases strictly and continuously from $\hs$ to infinity.
+For every permitted pair $(s,h)$, equality in \eqref{cut} holds if and only if
+the two truncations are identical.
+\end{theorem}
+
+\noindent
+An infinite tie can therefore coexist with strict inequalities at
+every cutoff where the sets differ. For example,
+$18.37<H(1.10)<18.38$. At exponent $1.10$ only the primes maximize
+the full sum at shift $18$, only the semiprimes at shift $19$, and precisely
+these two sets at the transition.
+
+\begin{theorem}[Whole layers]\label{main}
+For $s>1$ and $h\ge0$,
+\[
+ \max_{A\ {\rm primitive}}\ww(A)=
+   \max_{1\le j\le J(s)}\ww(\cL_j),\qquad
+ J(s)=\min\{j\ge1:P_{j+1}(s)\le P_j(s)\}.
+\]
+Every maximizing set is a whole layer. Even when several layers tie,
+no set mixing layers attains the maximum.
+\end{theorem}
+
+For $1<s<\tau$ the threshold $H(s)$ is the first shift at which a
+composite layer ties the primes. Only the ranks from $2$ through $J(s)$
+need be tested. As $s\downarrow1$ the tying ranks tend to infinity.
+Theorem~\ref{endpointthm} locates them to bounded error and gives the
+periodic leading term of $H(s)-\hs$.
+
+Two different phenomena occur at the other exponents. For $k\ge2$ the
+critical exponent stays fixed as $h$ varies. The key inequality at
+$1/k$ compares a finite set to its own prime divisors
+(Theorem~\ref{ksupport}). For ordinary primitive sets at $s=1$,
+the supremum above $\hs$ is one and no set attains it
+(Theorem~\ref{thm}). We determine the best stability constant near
+$\hs$ and the sharp corrections to the summand on sets with large minimum
+(Theorems~\ref{best}, \ref{thm:main} and \ref{thm:next}).
+
+\paragraph{How the problems fit together.}
+At $s=1$ the weight gives the translated Erd\H{o}s sum. For each fixed
+cutoff, multiplying by $h$ and letting $h\to\infty$ gives the power
+weight $n^{-s}$. Section~\ref{prelim} reduces both comparisons to the
+prime divisors of a finite set.
+
+Earlier versions of the translated-sum and critical-exponent results
+appeared on 13 and 22 December 2026, respectively \cite{far,kp}.
+Sections~\ref{sec:k}--\ref{sec:stability} and \ref{sec:minimum}--\ref{sec:next}
+include their proofs. Sections~\ref{sec:bound}--\ref{endpoint} classify all
+maximizers for ordinary primitive sets when $s>1$ and determine the
+asymptotic behavior of the transition curve.
+
+\section{Prime support and a lower construction}\label{prelim}
+Write $\supp(B)$ for the set of primes dividing at least one member of $B$.
+Condition \eqref{cut} is equivalent to
+\begin{equation}\label{support}
+ \ww(B)\le\ww(\supp(B))\quad\text{for every finite $k$-primitive $B$}.
+\end{equation}
+Indeed apply \eqref{support} to $A\cap[2,x]$ to obtain \eqref{cut}. Conversely, adjoin to $B$ all primes
+up to $x\ge\max B$ outside $\supp(B)$ and cancel them. Each new prime is coprime to
+all other members. This also works with repetitions.
+When $s\ge1$, the prime series converges by partial summation. If \eqref{cut}
+holds, taking limits proves global maximality of the primes. Conversely, a finite
+violation of \eqref{support} persists on adjoining \emph{all} unused primes.
+
+\begin{lemma}[Transfer]\label{transfer}
+If a positive weight satisfies the prime cutoff comparison, multiplying it by a
+positive nonincreasing function preserves the comparison. For a strictly
+decreasing multiplier the comparison is strict at each cutoff where the two
+truncations differ. Strictness persists in the limit if the new prime sum converges.
+\end{lemma}
+\begin{proof}
+Write $D(j)$ for the original prime sum minus the competing sum through $j$.
+For multiplier $r$, the new difference through $N$ is
+$r(N)D(N)+\sum_{j=2}^{N-1}D(j)(r(j)-r(j+1))$.
+At the first difference of the sets, $D(j)>0$.
+\end{proof}
+
+\subsection{Failure below the critical exponent}\label{lower}
+We use integer affine functions in the lower construction of
+Chan, Lichtman and Pomerance \cite[\S1]{clp}, in place of the
+finite-field polynomials of Pach and S\'andor \cite[Lemma 11 and Theorem 7]{ps}.
+For any $k\ge1$ take $D=(k+1)^2$ and $m=\lfloor cN/\log N\rfloor$ with
+$c>0$ sufficiently small. By the prime number theorem choose $Dm$ different
+primes $p_{i,j}$ in $[N,2N]$, indexed by $0\le i\le k$, $0\le j<(k+1)m$.
+Use the $m^2$ products
+\[
+ t_{u,v}=\prod_{i=0}^k p_{i,u+iv},\qquad 0\le u,v<m .
+\]
+Two distinct affine functions agree in at most one position. Each member
+therefore shares at most one prime with any other, so even $k$ witnesses
+with repetitions cannot cover it. For fixed $s,h,k$ the ratio in \eqref{support},
+left to right, is
+\[
+ \gg_{s,h,k} \frac{m^2 N^{-(k+1)s}/\log N}{m N^{-s}/\log N}
+ \gg_{s,h,k} N^{1-ks}/\log N.
+\]
+This tends to infinity for $s<1/k$, even for negative $s$.
+
+Dropping the logarithmic denominators gives the same lower bound for the
+ratio for pure powers $n^{-s}$. The support equivalence above applies
+to either weight.
+
+\section{Critical exponents for products}\label{sec:k}
+The obstruction in Section~\ref{lower} is sharp for every $k\ge2$.
+We first prove the endpoint estimate with the precise equality condition.
+In this section $k$ counts the factors permitted in a forbidden product.
+
+Chan, Lichtman and Pomerance \cite{two,clp} asked for which real exponents $\lambda$ the inequality
+\begin{equation}\label{powercut}
+  \sum_{\substack{t\in T\\t\le x}} t^{-\lambda}
+  \ \le\ \sum_{\substack{p\le x\\p\ {\rm prime}}}p^{-\lambda}
+  \qquad(x\ge2)
+\end{equation}
+holds for every $k$-primitive set $T$. Let $\tau_k$ be the infimum of these exponents and let $\tau_k^{(\mathrm{s})}$ denote the analogous infimum for strongly $k$-primitive sets. We determine the exact threshold for every $k\ge2$.
+
+\begin{theorem}\label{ksupport}
+Let $k\ge2$ be an integer. For every finite $k$-primitive set $T$,
+\begin{equation}\label{ksupporteq}
+ \sum_{t\in T} t^{-1/k}\ \le\ \sum_{p\in\supp(T)}p^{-1/k}.
+\end{equation}
+Equality holds if and only if every member of $T$ is prime.
+\end{theorem}
+
+\begin{corollary}\label{sharp}
+For each integer $k\ge2$, inequality \eqref{powercut} holds for every $k$-primitive set and every $x\ge2$ if and only if $\lambda\ge1/k$. The equivalence also holds for strongly $k$-primitive sets. In particular,
+\[
+ \tau_k^{(\mathrm{s})}=\tau_k=1/k.
+\]
+\end{corollary}
+
+\subsection{Previous results}
+Chan, Lichtman and Pomerance \cite[Theorem 3]{two} proved $1/2\le\tau_2\le0.7983$. They asked for its exact value in \cite[\S1]{clp}. For the general case, writing $p_k$ for the $k$th prime, they proved
+\[
+ \frac1k\le\tau_k^{(\mathrm{s})}\le\tau_k\le \frac{1.5}{\log p_k},
+ \qquad \tau_k^{(\mathrm{s})}\le\frac{3\log k}{k}
+\]
+and asked to narrow the gap \cite[Theorems 2 and 4]{clp}. Corollary~\ref{sharp} closes this gap. Badalov \cite{bad} proved \eqref{ksupporteq} with its equality case for $k=2$ when each member has at most four prime factors counted with multiplicity. Theorem~\ref{ksupport} imposes no restriction on the number of prime factors. The least common multiple variant in \cite[\S1.1]{clp} is a separate question.
+
+\subsection{The role of distinctness}
+To bound the contribution of $t$ one would like to split its prime factors into $k$ groups of comparable product. If every group product divides another member, those members might cover $t$ only with repetitions. For example, $\{4,5,6\}$ is 2-primitive even though both copies of $2$ in $4$ divide $6$ \cite[\S1.1]{clp}.
+
+We use the greedy grouping of Pach and S\'andor \cite[proof of Theorem 1]{ps}, but select just one group at a time. When another member covers that group, we remove everything it covers and regroup the remaining factors. We use each such member, called a \emph{witness}, at most once. The final group product $d_t$ may still divide an earlier witness. In that event the original member has strictly higher multiplicity at every prime of $d_t$ than the witness has. This gives an antichain of divisors on each fixed prime support, which suffices for the weighted estimate when $k\ge3$. For $k=2$ there can be at most one earlier witness, allowing a separate estimate.
+
+The argument needs $d_t$ to be composite. We first remove the configurations that could give a prime as the final group product, keeping track of the number of witnesses still available for each member. This step refines the removal of multiples of a prime in \cite[\S3]{two}.
+
+For $n>1$ let $\lo(n)$ and $\hi(n)$ denote its least and greatest prime factors. Write $\vp(n)$ for the exponent of $p$ in $n$.
+\subsection{Removing primes with a dominant exponent}
+Fix $k\ge2$, put $\alpha=1/k$, $\beta=1-\alpha$, and give each supporting prime $p$ a budget $p^{-\alpha}$. Define
+\[
+ c_2=\frac25,\qquad c_p=\frac5{4p}\quad(p\ge3).
+\]
+We use two elementary estimates. For $0\le s\le k-1$,
+\begin{equation}\label{budget}
+ p^{-(s+1)/k}+\frac{s}{k}c_p\le p^{-1/k},
+\end{equation}
+strictly if $s>0$. The left side of \eqref{budget} is convex in $s$, so it suffices to check the endpoints. At $s=k-1$ we need $p^\beta-1>\beta p c_p$. By convexity in the exponent,
+\[
+ p^\beta-1\ge 2\beta(\sqrt p-1)>\beta p c_p,
+\]
+since $\beta\ge1/2$ and $2(\sqrt p-1)>p c_p$ at $2$ and for all $p\ge3$.
+
+For a set $D$ of $m\le k$ distinct prime divisors of $t$, let $n$ be the result of removing \emph{all} copies of these primes from $t$, and put $h=k-m$. Then
+\begin{equation}\label{row}
+ t^{-1/k}\le \frac1k\sum_{p\in D}c_p+
+ \begin{cases} n^{-1/h}&h>0,\\0&h=0.\end{cases}
+\end{equation}
+Indeed, take the $m$ numbers $c_p$ and, if $h>0$, another $h$ copies of $(k/h)n^{-1/h}$. Their product is at least $1/t$. To see this, the factors $pc_p$ are $4/5$ at $2$ and $5/4$ elsewhere. Their product is at least one unless $D=\{2\}$, when $(k/h)^h\ge2$ compensates. When $h=0$, there are $k$ distinct primes and $t\ge\prod_{p\in D}p$. Now apply AM--GM.
+
+\subsection*{Removal procedure}
+Keep the original members as indices, so that two equal intermediate values would still be distinguished. For each index $t$, the set $D_t$ records the primes stripped from $t$, the value $n_t$ is the remaining part, and $h_t=k-|D_t|$ counts the available witnesses. Each active $t$ starts with $D_t=\varnothing$, $n_t=t$, $h_t=k$. Whenever $h_t=0$, retire $t$ with no remaining cost by \eqref{row}. Otherwise, if some active $t$ and some prime $p\mid n_t$ satisfy
+\begin{equation}\label{dom}
+ \vp(n_t)>\sum_{u\ne t}\vp(n_u),\qquad
+ s=\#\{u\ne t:p\mid n_u\}\le k-1
+\end{equation}
+among the active indices, retire $t$ as the owner of $p$. For each of those $s$ other indices $u$, add $p$ to $D_u$, strip all copies of $p$ from $n_u$, and reduce $h_u$ by one. Repeat until neither operation applies. Give the retirement of indices with $h_t=0$ priority, so that the update never makes $h_u$ negative.
+
+Each operation removes an index, so the procedure terminates. The prime $p$ disappears permanently. By \eqref{row}, it suffices to pay $n_t^{-1/h_t}$ for its owner and $c_p/k$ for each of the $s$ affected indices. Since $p^{s+1}\mid n_t$ and $h_t\le k$, \eqref{budget} covers the total. Earlier charges in \eqref{row} remain paid by earlier primes.
+
+\subsection{A divisor for each surviving member}
+Let $I$ be the surviving indices. Each $t\in I$ has $1\le h_t\le k$ and
+\begin{equation}\label{invariant}
+ n_t\nmid\prod_{u\in U} n_u
+ \qquad(U\subseteq I\setminus\{t\},\ |U|\le h_t).
+\end{equation}
+Indeed each stripped prime power of $t$ divides its original owner by \eqref{dom}. These $k-h_t$ owners are distinct retired indices. Adding them to $U$ would cover the original $t$ with at most $k$ distinct other members. The empty product in \eqref{invariant} shows $n_t>1$.
+
+\begin{lemma}\label{lab}
+For each $t\in I$ there is a composite divisor $d_t\mid n_t$ satisfying
+\begin{equation}\label{wt}
+ n_t^{-1/h_t}\le \frac{\lo(d_t)^\beta}{d_t}.
+\end{equation}
+If $d_t\mid n_u$ for another $u\in I$, then $\vp(n_t)>\vp(n_u)$ for every prime $p\mid d_t$.
+\end{lemma}
+\begin{proof}
+Fix $t$, write $h=h_t$, and start with $U=\varnothing$. After choosing $|U|$ distinct witnesses in $I\setminus\{t\}$, put
+\[
+ \ell=h-|U|,\qquad R=\frac{n_t}{\gcd(n_t,\prod_{u\in U}n_u)}.
+\]
+We maintain $\ell\ge1$ and $1<R\le n_t^{\ell/h}$. Split the prime copies of $R$ in decreasing order among $\ell$ groups, initially of product one. Place each copy in a group of least current product. Take a group of largest final product $d$, and let $q=\lo(d)$. Just before its last copy was placed its product was $d/q$. Every other group ends with product at least $d/q$. Thus
+\[
+ R^{1/\ell}\le d,\qquad d^\ell\le Rq^{\ell-1}.
+\]
+If $d\mid n_u$ for some unused $u\ne t$, add $u$ to $U$. The new residual is $R/\gcd(R,n_u)$, as one sees prime by prime. It is at most $R/d\le R^{1-1/\ell}\le n_t^{(\ell-1)/h}$. It exceeds one by \eqref{invariant}, so this step cannot occur at $\ell=1$.
+
+At termination put $d_t=d$. Then $d\le n_t^{1/h}q^{1-1/\ell}\le n_t^{1/h}q^\beta$. Every other index $u$ for which $d\mid n_u$ belongs to $U$. Since $d\mid R$, for each prime $p\mid d$ we have $\vp(n_t)>\sum_{u\in U}\vp(n_u)$. If $d=p$ is prime, this sum includes every other holder of $p$, and there are at most $h-1\le k-1$ of them. This contradicts termination of the removal procedure.
+\end{proof}
+
+Call $d_t$ the label of $t$. Suppose $t\ne u$, $d_t\mid d_u$ and the labels have the same prime support. Since $d_t\mid n_u$, Lemma~\ref{lab} gives $\vp(n_t)>\vp(n_u)\ge\vp(d_u)$ for every $p\mid d_u$. Hence $d_u\mid n_t$, and the lemma with $u,t$ interchanged gives the opposite strict inequalities. Thus the labels are distinct and form a divisibility antichain on each fixed support.
+
+\subsection{A bound for antichains on each support}
+\begin{lemma}\label{ac}
+Let $p$ be prime, $\beta\ge2/3$, and $E$ a finite set of integers $e>1$ with $\hi(e)\le p$. Suppose that among members with identical sets of prime divisors no two distinct members divide one another. Then
+\[
+ \sum_{e\in E}\frac{\lo(e)^\beta}{e}<p^\beta .
+\]
+\end{lemma}
+\begin{proof}
+Divide by $p^\beta$. Each term decreases weakly with $\beta$, so take $\beta=2/3$. For each prime $q\le p$ at most one pure power of $q$ occurs. For a member with two or more prime divisors write $e=q^a r^b m$, where $q<r$ are its two least distinct primes and all primes of $m$ exceed $r$. At fixed $q,r,m$ the sum of $q^{1-a}r^{1-b}$ is at most one. Indeed the integers $q^{a-1}r^{b-1}$ form an antichain. If it contains one it is a singleton. Otherwise partition by divisibility by $q$, divide that part by $q$ and the rest by $r$, and induct on the maximum of the antichain. Division by the same prime preserves incomparability in each part. The reciprocal sum is at most $1/q+1/r\le1$.
+
+Summing freely over $m$ now bounds the original sum by $F(p)=S(p)+B(p)$ with all indices prime, where
+\[
+ S(p)=\sum_{q\le p}q^{-1/3},\qquad
+ B(p)=\sum_{q<r\le p}\frac{q^{-1/3}}{r}
+        \prod_{r<s\le p}\frac{s}{s-1}.
+\]
+If $v$ precedes $p$, then $B(p)=pB(v)/(p-1)+S(v)/p$. Starting with $B(2)=0$ gives the following rational bounds. Each entry in the second row can be checked by cubing. The third uses those bounds without intermediate rounding.
+\[
+\begin{array}{c|cccc}
+ p&2&3&5&7\\ \hline
+ 1000p^{-1/3}<&794&694&585&523\\
+ 1000F(p)\le&794&1753&2702&3626
+\end{array}
+\]
+In each case $F(p)<p^{2/3}$. We proceed by induction over primes $p\ge11$. The recurrence and $S(p)=S(v)+p^{-1/3}$ give
+$F(p)\le pF(v)/(p-1)+p^{-1/3}$. Write $x=1/p$. If $v\le p-4$, concavity gives
+\[
+ \frac{F(p)}{p^{2/3}}<\frac{1-8x/3}{1-x}+x<1.
+\]
+Otherwise $v=p-2$ and the prime preceding $v$ is at most $p-6$, since one of $p,p-2,p-4$ is divisible by three. Two applications of the recurrence bound and the induction hypothesis give
+\[
+ \frac{F(p)}{p^{2/3}}<
+ \frac{(1-6x)^{2/3}(1-2x)}{(1-x)(1-3x)}
+ +\frac{x(1-2x)^{-1/3}}{1-x}+x .
+\]
+Use $(1-6x)^{2/3}\le1-4x$ and $(1-2x)^{-1/3}\le1/(1-x)$, the latter from $(1-x)^3\le1-2x$. After multiplying by $(1-x)(1-3x)$, the first two terms together are at most $(1-4x)(1-2x)+x(1-2x)=1-5x+6x^2$ since $(1-3x)/(1-x)\le1-2x$. This is less than $(1-x)^2(1-3x)$ for $0<x<1/3$.
+\end{proof}
+
+\subsection{Summing the remaining costs}
+For each remaining supporting prime $p$ consider $I_p=\{t\in I:\hi(d_t)=p\}$. We will show
+\begin{equation}\label{center}
+ \sum_{t\in I_p}n_t^{-1/h_t}<p^{-1/k}.
+\end{equation}
+For $k\ge3$, take $E=\{d_t/p:t\in I_p\}$. Each quotient exceeds one since $d_t$ is composite. Distinct labels give distinct quotients. If two quotients have the same support then so do their labels. Comparability of the quotients would imply comparability of the labels. Removing a largest prime leaves the least prime unchanged. Lemmas~\ref{lab} and~\ref{ac} therefore bound the left side by
+\[
+ \frac1p\sum_{e\in E}\frac{\lo(e)^\beta}{e}<p^{\beta-1}.
+\]
+
+\subsection*{The case \texorpdfstring{$k=2$}{k = 2}}
+Here put $W(e)=\max\{2,\sqrt{\lo(e)}\}/e$. For any finite divisibility antichain $E$ of integers $e>1$ with $\hi(e)\le p$ we have
+\begin{equation}\label{twoineq}
+ \sum_{e\in E}W(e)<\sqrt p.
+\end{equation}
+Induct on the prime $p$ and then on the largest element, with the empty set immediate. For $p=2$ at most one power of two occurs and its weight is at most one. Otherwise the multiples of $p$ contribute at most $\max\{2,\sqrt p\}/p$. Indeed if $p$ occurs it is the only multiple. If it does not, divide all multiples by $p$ and use the inner induction and $W(pe)\le W(e)/p$. The total at $p=3$ is at most $1+2/3<\sqrt3$. At $p\ge5$ it is at most $\sqrt{p-2}+1/\sqrt p<\sqrt p$.
+
+We now return to $I_p$. Take the divisibility-minimal labels $d$ among those indexed by $I_p$. For each such $d=d_t$ sum the costs of all indices $u\in I_p$ with $d\mid d_u$. If only $t$ is counted, the sum is at most $W(d)$ by Lemma~\ref{lab}. Otherwise another holder of $d$ was used in constructing $d_t$, and only one is possible since $|U|\le h_t-1\le1$. Thus $h_t=2$. For that other holder $u$, the divisibility $d\mid R$ in the construction gives $d^2\mid n_t$, since $d\mid n_u$ as well. The cost of $t$ is at most $1/d$. Write $d_u=bd$ with $b>1$. The cost of $u$ is at most $\sqrt{\lo(d_u)}/(bd)\le1/(\sqrt b\,d)$. Together they cost less than $2/d\le W(d)$.
+
+Every label is divisible by a minimal one, so each index is counted at least once. If $M$ is the set of minimal labels, then $\{d/p:d\in M\}$ is an antichain of integers greater than one. Since $W(d)=W(d/p)/p$ for $d\in M$, we obtain
+\[
+ \sum_{t\in I_p}n_t^{-1/h_t}\le\sum_{d\in M}W(d)
+ =\frac1p\sum_{d\in M}W(d/p)<\frac1{\sqrt p}
+\]
+by \eqref{twoineq}.
+
+\begin{proof}[Proof of Theorem~\ref{ksupport}]
+Sum \eqref{row} over the original indices. Each removed prime pays at most its budget by \eqref{budget}, and \eqref{center} handles all survivors. The inequality is strict if any index survives or any removal has $s>0$. Otherwise no stripping occurred, and each member $t$ is paid by its own prime $p\mid t$, strictly unless $t=p$. Sets of primes give equality. \end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{sharp} and the product case of Theorem~\ref{family}]
+Apply Theorem~\ref{ksupport} to each finite truncation. All its
+supporting primes are at most the cutoff, so \eqref{powercut} holds at $1/k$.
+For $\lambda>1/k$ apply Lemma~\ref{transfer} with multiplier
+$n^{-(\lambda-1/k)}$. For \eqref{cut} and $s\ge1/k$ use the strictly
+decreasing multiplier $n^{-(s-1/k)}/(\log n+h)$. This proves the strict
+comparison whenever the truncations differ. It also proves that the
+primes are the unique global maximizer for $s\ge1$ in both classes
+when $k\ge2$. Section~\ref{lower} gives the converse in each case.
+\end{proof}
+
+\section{The translated sum at exponent one}\label{sec:farhi}
+For the rest of the paper we study ordinary primitive sets. The letters
+$j$ and $k$ will now denote ranks. We first treat $s=1$, where an
+extremizing sequence can lose all its mass in the limit. Set
+\[
+ w_h(n)=\frac{1}{n(\log n+h)},\qquad
+ F_h(A)=\sum_{n\in A}w_h(n),\qquad
+ M(h)=\sup_{A\ {\rm primitive}} F_h(A).
+\]
+Thus $F_h(A)=W_{1,h}(A)$. Erd\H{o}s \cite{E} proved $M(0)<\infty$.
+Lichtman \cite{LP} proved the Erd\H{o}s conjecture $M(0)=F_0(\PP)$.
+
+\subsection{Translation} Farhi \cite[arXiv v2, p.~10]{F} asked for the structure and left endpoint of
+$I=\{h\ge0:M(h)>F_h(\PP)\}$. He also conjectured that for each $h\ge0$
+a maximizing set exists among the layers $\cL_k$. Farhi proved $[363,\infty)\subset I$.
+Laib, Derbal and Mechik \cite{LDM} reduced this threshold to $81$.
+Lichtman \cite[arXiv v2, Theorem~1]{LT} identified both the exact crossing for
+semiprimes and the limiting crossing for high layers. See also Laib
+\cite{Laib} for comparisons with individual layers. The limiting
+crossing $h_\infty$ of \cite{LT}, denoted here by $\HH$, is defined by
+\begin{equation}\label{cross}
+ F_{\HH}(\PP)=1 .
+\end{equation}
+Continuity follows by domination by the convergent prime sum at zero.
+Strict decrease gives uniqueness. Lemma~\ref{bracket2} proves
+$0.78<\HH<0.90$. The decimal in the introduction comes from the
+corrected version \cite[arXiv v2]{LT}, which replaces the value
+$0.277\ldots$ printed in \cite[p.~410]{LT}.
+
+\begin{theorem}\label{thm}
+For every $h\ge0$,
+\[
+ M(h)=\max\{F_h(\PP),1\}.
+\]
+For $0\le h\le\HH$ the primes are the unique maximizer.
+For $h>\HH$ the supremum is not attained.
+Consequently $I=(\HH,\infty)$, and Farhi's Conjecture~3.6 fails for
+every $h$ in this interval.
+\end{theorem}
+
+The lower bound $M(h)\ge1$ follows from $F_0(\cL_k)\to1$
+\cite[Theorem~2]{GLW}, since each member of $\cL_k$ is at least
+$2^k$. In fact, the asymptotic in \cite[Theorem~2]{GLW} gives
+$F_0(\cL_k)<1$ for all sufficiently large $k$. Since the finitely
+many remaining layers have sums tending to zero as $h\to\infty$,
+this already rules out Farhi's conjecture for sufficiently large $h$.
+For fixed $h>\HH$ and large $k$ the comparison is
+$F_h(\PP)<F_h(\cL_k)<1$.
+The upper bound for sets mixing different layers is the substance
+of Theorem~\ref{thm}. Theorem~\ref{best} gives the optimal stability
+constant near $\HH$ in terms of the same prime sum.
+
+Alexeev et al.~\cite[Sections 10.1 and 10.2]{A} describe a flow on the
+divisibility order and a coupling of the laws proportional to $n^{-1-t}$
+as $t$ decreases to zero. Their paper credits GPT-5.4 Pro with the
+initial von Mangoldt chain method. We use the freedom to change both
+the coupling and the one-dimensional laws. For the translation problem
+we couple all levels of a prime exponent by a single uniform variable.
+Each jump then adds just one prime factor. We change the rate at $2$
+and reorder the first two factors on certain paths to obtain the
+exact required distribution at the primes.
+
+\subsection{A chain with prescribed prime probabilities}\label{firstsec}
+A \emph{saturated chain} here starts at $1$ and multiplies by one
+prime at each step. Let $P$ denote its first prime.
+\begin{proposition}\label{chain}
+There is a random infinite saturated chain $\ch$ with
+\begin{align}
+ \Prb(P=p)&=w_{\HH}(p) &&(p\in\PP),\label{first}\\
+ \Prb(n\in\ch)&>w_{0.78}(n) &&(n\ {\rm composite}).\label{composite}
+\end{align}
+Every ordered pair of primes has positive probability of being
+the first two multipliers.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm} from Proposition~\ref{chain}]
+A chain meets $A$ at most once. At $h=\HH$, summing the visit
+probabilities gives the upper bound $1$, strictly if $A$ contains a
+composite. For $0\le h<\HH$ let $R_h(u)=(\log u+\HH)/(\log u+h)$,
+a decreasing function for $u>1$. On a path meeting $A$ at $n$,
+$P\mid n$ and $R_h(n)\le R_h(P)$. Thus
+\[
+ F_h(A)\le\sum_{n\in A} R_h(n)\Prb(n\in\ch)
+       \le \E R_h(P)=F_h(\PP).
+\]
+The first inequality is strict if $A$ contains any composite.
+A proper subset of the primes loses positive weight. Finally for
+$h>\HH$ every nonempty $A$ satisfies $F_h(A)<F_{\HH}(A)\le1$.
+The layer limit gives the asserted supremum.
+\end{proof}
+
+The same proposition has a consequence for primitive sets avoiding the first
+few layers. For any fixed integer $j\ge2$ and any $h\ge0.78$, the
+supremum of $F_h$ subject to $\Omega(n)\ge j$ for all $n\in A$
+is $1$ and is not attained. Indeed, \eqref{composite} gives strict
+inequality for any such nonempty set, and the layers give the limit.
+
+\subsubsection*{The chain before reordering}
+
+Use independent uniform random variables $U_p$ on $(0,1)$.
+For $t>0$ put
+\[
+ x=e^{-t},\qquad q_2(t)=x/2,\qquad q_p(t)=p^{-1-t}\quad(p\ge3),
+ \qquad E_p(t)=\max\{j\ge0:U_p\le q_p(t)^j\}.
+\]
+Read $N(t)=\prod_p p^{E_p(t)}$ as $t$ decreases from infinity to zero.
+For each $\epsilon>0$ the expected total number of jumps with
+$t\ge\epsilon$ is $\sum_p q_p(\epsilon)/(1-q_p(\epsilon))<\infty$.
+The jump times for a single prime are distinct, and independence and
+continuity exclude ties between primes almost surely. The chain begins
+at $1$. Infinitely many events $U_p<1/p$ occur almost surely, by
+independence and the divergence of $\sum_p1/p$. Thus the process
+defines a random infinite saturated chain $\ch_0$.
+
+Write
+\[
+ Z(t)=\sum_{m\ {\rm odd}}m^{-1-t},\qquad W_1(t)=1/Z(t).
+\]
+For $n=2^r m$ with $m$ odd, put $L=\log m$, $s=L+r$. The Euler
+product gives
+\[
+ \Prb(N(t)=n)=n^{-1}e^{-st}(1-x/2)W_1(t).
+\]
+For $p^j\Vert n$, $j\ge1$, a jump into exponent $j$ has time
+density $-(q_p^j)'$, of total mass $p^{-j}$, whereas the state probability for that exponent is
+$q_p^j(1-q_p)$. Multiply the density by the probabilities of all other
+required exponents and sum over $p\mid n$. Each $n>1$ has at most
+one entrance. We obtain
+\begin{equation}\label{entrance}
+ n\Prb(n\in\ch_0)=\int_0^\infty e^{-st}W_1(t)
+       \left[r+(1-x/2)\sum_{p^j\Vert m}\frac{j\log p}{1-p^{-1-t}}\right]\dint .
+\end{equation}
+No independence of successive jumps at the same prime is needed.
+
+Here are the two estimates used below. We prove them in
+Appendices~\ref{zsec} and~\ref{rsec}. All finite decimals in inequalities
+are exact rationals.
+\begin{lemma}\label{zlemma}
+For $t>0$ and $x=e^{-t}$,
+\[
+ V(x):=1-x^2-0.3x(1+x)(1-x)^2
+ \ \le W_1(t)\le\
+ U(x):=1-x^2-0.5x^2(1-x)^2 .
+\]
+\end{lemma}
+For $s>0$ write $B(s)=\int_0^\infty e^{-st}V(e^{-t})\dint$ and
+$C(s)=\int_0^\infty e^{-st}U(e^{-t})\dint$. Put
+\[
+ A(s)=s\big(B(s)-B(s+1)/2\big),\qquad
+ G(s)=s\big(C(s)-C(s+1)/2\big)+C(s+1)/20-11C(s+2)/40.
+\]
+\begin{lemma}\label{rlemma}
+With $a=0.78$, the following inequalities hold:
+\begin{align}
+ A(s)+rB(s+1)/2&>1/(s-0.31r+a) &&(s\ge2,\ 1\le r\le s),\label{even}\\
+ A(s)+\tfrac23 e^{-s/2}A(3s/2)&>1/(s+a) &&(s\ge2),\label{odd}\\
+ s(B(s)-B(s+2)/4)&>1/(s+a) &&(s\ge1),\label{poss}\\
+ G(s)&<1/(s+0.90) &&(s\ge1).\label{force}
+\end{align}
+\end{lemma}
+
+\subsubsection*{Composite visits}
+If $n$ is even and composite, $s\ge2$. The sum in
+\eqref{entrance} is at least $L$. Hence Lemmas~\ref{zlemma}
+and~\ref{rlemma} give
+\[
+ n\Prb(n\in\ch_0)\ge A(s)+r B(s+1)/2
+ >\frac1{s-0.31r+a}\ge\frac1{\log n+a},
+\]
+using $\log2>0.69$. This includes powers of two.
+
+If $n$ is odd and composite, then $s=\log n\ge\log9>2$.
+For $v>0$ the function $v/(e^{(1+t)v}-1)$ is decreasing and convex.
+Indeed after rescaling, the sign of its second derivative is that of
+$(v-2)e^v+v+2$, nonnegative by two differentiations.
+Apply Jensen's inequality to the logarithms of the $k=\Omega(n)\ge2$
+prime factors. The excess of the sum in \eqref{entrance} above $s$
+is at least
+\[
+ \frac{s}{e^{(1+t)s/k}-1}\ge s e^{-(1+t)s/2}.
+\]
+Now \eqref{odd} gives $n\Prb(n\in\ch_0)>1/(s+a)$.
+
+\subsubsection*{Prescribing the first prime}
+For an odd prime $p$, let $s=\log p$ and $\alpha_p=\Prb(p\in\ch_0)$.
+Let $u_p$ and $v_p$ be the probabilities of first multipliers $(p,2)$
+and $(2,p)$, respectively. Put $T=s/(1-p^{-1-t})$.
+The entrance formula at $p$ and the two possible entrances at $2p$
+give
+\begin{align*}
+ p\alpha_p&=\int_0^\infty e^{-st}W_1(t)(1-x/2)T\dint,\\
+ pu_p&=\int_0^\infty e^{-st}W_1(t)x/2\dint,\qquad
+ pv_p=\int_0^\infty e^{-st}W_1(t)(x/2)(1-x/2)T\dint .
+\end{align*}
+We claim that
+\begin{equation}\label{bracket}
+ \alpha_p-u_p<w_{\HH}(p)<\alpha_p+v_p.
+\end{equation}
+For the upper endpoint,
+$p(\alpha_p+v_p)\ge s(B(s)-B(s+2)/4)>1/(s+a)$ by \eqref{poss}.
+For the lower endpoint, $s\ge\log3>1$ and
+\[
+ T-s=\frac{s}{p^{1+t}-1}
+ \le \frac{\log3}{3^{1+t}-1}\le 0.55 x.
+\]
+The factor $(1-x/2)(s+0.55x)-x/2$ is nonnegative.
+Consequently $p(\alpha_p-u_p)\le G(s)<1/(s+0.90)$ by \eqref{force}.
+This proves \eqref{bracket}.
+
+On paths whose second post-initial node is $2p$, choose the order
+$(p,2)$ with probability $(w_{\HH}(p)-\alpha_p+u_p)/(u_p+v_p)$,
+and $(2,p)$ otherwise. These events for distinct $p$ are disjoint.
+Both choices have positive probability. The resulting prime weights
+are correct for every odd $p$, hence also for $2$ by \eqref{cross}.
+Every other pair has positive probability by the corresponding term
+in \eqref{entrance} at its product. Composite visits are unchanged.
+This proves Proposition~\ref{chain}.
+
+\section{Stability at the transition}\label{sec:stability}
+
+Write $\pi_h=F_h(\PP)$ and
+\[
+ K(h)=\inf_{\substack{A\ {\rm primitive}\\ A\ne\PP}}
+ \frac{\pi_h-F_h(A)}{F_h(A\triangle\PP)}
+ \qquad(0\le h\le\HH).
+\]
+For a different deformation, $z^{\Omega(n)}/(n(\log n)^z)$,
+Vaseghi \cite[Theorem~1.2]{Vas} gives a positive stability constant
+for $0<z\le1$. As noted in \cite[Section~3]{Vas}, the case $z=1$
+also follows from the estimates in \cite[Section~4]{LP}. We determine
+the optimal constant for translations near the crossing.
+
+\begin{theorem}\label{best}
+We have $K(h)>0$ for $0\le h<\HH$. There is $h_0<\HH$ such that
+\[
+ K(h)=\frac{\pi_h-1}{\pi_h+1}\qquad(h_0\le h\le\HH).
+\]
+On this interval the infimum is not attained. At the crossing
+there is an absolute $\eta>0$ such that every primitive set satisfies
+\[
+ 1-F_{\HH}(A)\ge\eta\begin{cases}
+ F_{\HH}(\PP\setminus A),&2\in A,\\
+ F_{\HH}(\PP\cap A),&2\notin A .
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+Let $T=\PP\cap A$, $Q=\PP\setminus A$ and $\mathcal B=A\setminus\PP$.
+Use the reordered chain of Proposition~\ref{chain}, and let $J$
+be the probability of hitting $\mathcal B$. Such a path must start with
+two multipliers from $Q$. We prove
+\begin{align}
+ J&\le(1-\eta)F_{\HH}(Q) &&(2\in T),\label{twoin}\\
+ J&\le 1-(1+\eta)F_{\HH}(T) &&(2\in Q).\label{twoout}
+\end{align}
+
+First suppose all members of $Q$ exceed a large fixed $y$.
+The first two multipliers give
+\[
+ J\le\sum_{\substack{p,q\in Q\\p\le q}}\Prb(pq\in\ch).
+\]
+This use of semiprimes is related to the divisor estimate of
+\cite[Section~3]{Vas}. Here it suffices to consider the second step,
+since the chain is saturated. Uniformly for $q\ge p>y$,
+\[
+ \Prb(pq\in\ch)\le (1+O(1/\log y))w_0(pq).
+\]
+Indeed in \eqref{entrance} the sum is at most
+$\log(pq)/(1-1/y)$ and $(1-x/2)W_1(t)\le t+O(t^2)$ for all $t>0$
+by the Laurent expansion at zero and the bound $W_1(t)\le1$ for larger $t$.
+This also treats $p=q$. By partial summation,
+\[
+ \sum_{q\ge p}\frac{w_0(pq)}{w_0(p)}
+ =\sum_{q\ge p}\frac{1}{q(1+\log q/\log p)}
+ =\int_1^\infty\frac{du}{u(1+u)}+o(1)=\log 2+o(1)
+\]
+as $p\to\infty$, using the reciprocal-prime estimate of \cite[Theorem~5]{RS}.
+Thus for $y$ sufficiently large
+\begin{equation}\label{rough}
+ J\le 0.8 F_{\HH}(Q),\qquad F_h(\mathcal B)\le0.9 F_h(Q)
+ \quad(0\le h\le\HH).
+\end{equation}
+For the second inequality use $n>y^2$ on $\mathcal B$ and
+$F_{\HH}(\mathcal B)\le J$, increasing $y$ if necessary.
+
+Fix such a $y$. If $2\in T$ and $Q$ contains a prime $q\le y$,
+the event of starting with $(q,2)$ has probability bounded below
+in terms of $y$. It contributes to $F_{\HH}(Q)$ but cannot lead to
+a hit of $\mathcal B$. Since $F_{\HH}(Q)\le1$, this proves \eqref{twoin}.
+
+If $2\in Q$, the paths starting with $(2,p)$, $p\in T$, are
+disjoint from hits of $\mathcal B$ and from paths starting in $T$. Each
+has probability $\alpha_p+v_p-w_{\HH}(p)$. This is positive by
+\eqref{bracket}, and at least a fixed positive multiple of
+$w_{\HH}(p)$ uniformly in $p$. Indeed, putting $s=\log p$, we have
+$p(\alpha_p+v_p)\ge s(B(s)-B(s+2)/4)\sim 3/(2s)$,
+since $B(s)=2/s^2+O(s^{-3})$. This proves \eqref{twoout}.
+Together with $F_{\HH}(\mathcal B)\le J$ these estimates prove the
+asserted dichotomy.
+
+For $h<\HH$, if $Q$ contains $q\le y$, every hit on $P=q$ occurs
+at $n\ge2q$. The proof of Theorem~\ref{thm} gives a deficit of
+at least $w_{\HH}(q)(R_h(q)-R_h(2q))$, bounded below in terms
+of $h,y$. The denominator defining $K(h)$ is at most $2\pi_h$.
+Otherwise \eqref{rough} gives a positive lower bound for the ratio, since $Q$ is nonempty when $A\ne\PP$.
+Thus $K(h)>0$.
+
+Finally, for $0.78\le h\le\HH$, \eqref{composite} gives
+$F_h(\mathcal B)\le J$, strictly if $\mathcal B\ne\varnothing$. Choose $h_0$ in
+this interval, smaller than $\HH$ and sufficiently close to it that
+for all $h\in[h_0,\HH]$,
+\[
+ (1-\eta)\pi_h\le1,\qquad
+ \sup_{p\in\PP}w_h(p)/w_{\HH}(p)\le1+\eta .
+\]
+The supremum is attained at $2$. If $2\in T$, \eqref{twoin} gives
+$J\le F_h(Q)/\pi_h$. If $2\in Q$, \eqref{twoout} gives
+$J\le 1-F_h(T)/\pi_h=F_h(Q)/\pi_h$. Hence for $A\ne\PP$,
+\[
+ \frac{F_h(Q)-F_h(\mathcal B)}{F_h(Q)+F_h(\mathcal B)}
+ >\frac{\pi_h-1}{\pi_h+1}.
+\]
+Taking $A=\cL_k$ and letting $k\to\infty$ proves sharpness.
+\end{proof}
+
+\begin{corollary}\label{limits}
+Fix $h\ge0$. If $F_h(A_j)\to M(h)$ for primitive sets $A_j$, then $A_j$ converges
+pointwise to $\PP$ for $h<\HH$ and to $\varnothing$ for $h>\HH$.
+At $h=\HH$ every convergent subsequence has limit $\PP$ or
+$\varnothing$, and each limit occurs for some extremizing sequence.
+\end{corollary}
+\begin{proof}
+For $h<\HH$ apply Theorem~\ref{best}. For $h>\HH$ membership of
+a fixed $n$ costs at least $w_{\HH}(n)-w_h(n)>0$ in the deficit from
+$1$. At the crossing each fixed composite is eventually excluded
+by \eqref{composite}. Along any convergent subsequence membership
+of $2$ is eventually constant, so Theorem~\ref{best} determines the
+limit. The primes and the sequence of layers realize both limits.
+\end{proof}
+
+\section{Maximizers in bounded ranges of ranks}\label{sec:bound}
+Consider $s>1$. For a single pure power the prime comparison can be studied
+by comparing ranks \cite{bm}. Martinevski \cite[Theorem 3.1 and Corollaries
+3.2, 5.1]{ma} treats pure powers and the comparison of whole layers for
+translated sums at $s=1$. In our problem the identity
+\begin{equation}\label{lap}
+ w_{s,h}(n)=\int_0^\infty e^{-hu}n^{-s-u}\,du
+\end{equation}
+does not by itself identify the maximizer. Integrating the largest layer
+mass at each exponent allows the layer to depend on $u$. We must rule out
+every fixed primitive set that draws from several layers.
+
+\begin{theorem}\label{band}
+Let $1\le a\le N$ be integers. For $s\ge1$ and $h\ge0$, among primitive
+sets restricted to $a\le\Omega(n)\le N$ every maximizer is a whole layer.
+The result also holds when we restrict to integers with all prime factors at least a fixed prime, using the corresponding restricted layers.
+\end{theorem}
+
+\noindent
+For example, among sets of products of two or three primes one need
+only compare the full semiprime and three-factor layers.
+For $s=1$, taking $a=1$ and letting $N$ increase gives
+\[
+ \sup_{A\ {\rm primitive}} W_{1,h}(A)
+      = \sup_{j\ge1}W_{1,h}(\cL_j).
+\]
+Theorem~\ref{thm} identifies precisely when this supremum is attained. Theorem~\ref{endpointthm} describes
+how the ranks tying the primes grow as $s$ decreases to one.
+
+\subsection{The pure power ratios}\label{ratios}
+For the complete prime set, $P_{j+1}(t)/P_j(t)$ decreases strictly in
+$j$ and in $t>1$. We recall the argument to make explicit the role of
+the pure power cutoff. For $x_p=p^{-t}$ the coefficients $P_j(t)$ are
+those of $\prod_p(1-x_p z)^{-1}$. Adjoining a variable $x$ changes
+coefficients $B_j$ to $A_j=\sum_{i=0}^j x^iB_{j-i}$. With negative
+indices set to zero, we have
+\[
+ A_j^2-A_{j-1}A_{j+1}
+ = A_j B_j-A_{j-1}B_{j+1}
+ = \sum_{i=0}^j x^i(B_{j-i}B_j-B_{j-1-i}B_{j+1}).
+\]
+For log-concave $B$ the terms are nonnegative and the last is $x^jB_j$.
+Induct from a single variable and pass to the limit, keeping one
+variable aside for strictness when there are at least two variables.
+For a fixed $p$ let $A^+$ denote the coefficients after duplicating
+$x_p$. The identities $\partial_{x_p}A_j=A^+_{j-1}$ and
+$A_j=A^+_j-x_p A^+_{j-1}$ give
+\[
+ \partial_{x_p}(A_{j+1}/A_j)
+ =((A^+_j)^2-A^+_{j+1}A^+_{j-1})/A_j^2\ge0.
+\]
+By homogeneity the ratio has degree one. Replacing $t$ by $t+u$ for
+$u>0$ multiplies each variable by at most $2^{-u}$, so the ratio falls
+by at least that factor. The argument first applies to a finite list,
+then to its limit. It works for any nonempty set of primes, with
+nonstrict log concavity for one prime.
+
+For the full set of primes the ratios tend to infinity as $t\downarrow1$ and to zero as
+$t\to\infty$, since $P_1(t)^j/j!\le P_j(t)\le P_1(t)^j$.
+Hence $P_2(\tau)=P_1(\tau)$ and $P_3(\sigma)=P_2(\sigma)$ have unique
+solutions, with $\sigma<\tau$. Appendix~\ref{cert} verifies
+\begin{equation}\label{brackets}
+ 1.053<\sigma<1.060,\qquad 1.140<\tau<1.141.
+\end{equation}
+The cutoff $J(s)$ exists since $\sum_{j\ge0}P_j(s)=\zeta(s)$.
+
+\subsection{A bound on the ranks}
+
+The weight on any fixed positive layer is summable even at $s=1$.
+Indeed
+\[
+ W_{s,h}(\cL_j)=\int_0^\infty e^{-hu}P_j(s+u)\,du.
+\]
+For $j\ge1$, $P_j(1+u)\le(\log\zeta(1+u))^j$ has at most a logarithmic
+power singularity at zero and decays exponentially at infinity.
+For $s>1$ the unrestricted weight is summable as well.
+In either setting the primitive subsets form a closed subspace of
+the compact product of binary choices, and the weight is continuous by
+uniform tail bounds. Thus maximizers exist.
+
+\begin{lemma}\label{compress}
+For $s>1$ every unrestricted maximizer has rank at most $J(s)$
+at every member. Among primitive sets consisting only of composites
+the analogous bound is $\max(2,J(s))$. In both cases every maximizer
+is a whole layer.
+\end{lemma}
+\begin{proof}
+Write $w=\wt$.
+We first bound the ranks without trying to obtain the best cutoff.
+Take $a=1$ in the unrestricted problem and $a=2$ in the
+composite problem. Let $I$ consist of the proper divisors of members
+of a maximizer $A$, together with all positive integers of rank below $a$. Its minimal excluded elements form a primitive set
+of ranks at least $a$ containing $A$, hence equal $A$ by positivity. The weight of this
+boundary is the weight of all $n\ge2$ with $n/p\in I$ for each prime
+$p\mid n$, less the weight of $I\setminus\{1\}$.
+
+Choose an integer $M>4\zeta(s)$ and remove from $I$ the set $D$ of
+members of rank at least $M$. This leaves a divisibility ideal.
+Each $n$ lost from the first sum has rank greater than $M$, so
+\emph{all} its immediate divisors belong to $D$. Assign the fraction
+$\nu_p(n)/\Omega(n)$ of its weight to $n/p$, where $\nu_p$ denotes
+the exponent of $p$. The total received by $x\in D$ is at most
+\[
+ \frac{w(x)}{\Omega(x)+1}\sum_p(1+\nu_p(x))p^{-s}
+ \le w(x)\frac{\zeta(s)+\Omega(x)/2}{\Omega(x)+1}
+ < \tfrac34 w(x).
+\]
+The second sum decreases by the full weight of $D$. Optimality thus
+forces $D$ to be empty, so every member of $A$ has rank at most $M$.
+
+Apply Theorem~\ref{band}, proved below independently, to ranks $a$ through
+$M$. Thus $A$ is a layer. By log concavity and the strict decrease of
+$P_{j+1}(t)/P_j(t)$ in $t$ (proved in Section~\ref{ratios}),
+$P_{j+1}(t)<P_j(t)$ whenever $j\ge J(s)$ and $t>s$.
+Integration gives strict descent of the shifted layer weights beyond
+$J(s)$. This proves both cutoffs and Theorem~\ref{main}.
+\end{proof}
+It remains to prove Theorem~\ref{band}.
+
+\section{The structure of a maximizer}
+\label{structure}
+Here and in Section~\ref{compare} write $w(n)=\wt(n)$. In this section use only primes at least a fixed prime $p_0$
+and integers supported on them. The case $p_0=2$ includes all integers.
+Fix $1\le a\le N$ and a maximizing primitive set $A$ in that range
+of ranks. We identify primitive sets with antichains under divisibility.
+A divisibility ideal contains every divisor of each of its members.
+
+\paragraph{Compression.}
+All weights are positive, so $A$ is inclusion-maximal within the
+allowed ranks. Let $I$ consist of all proper divisors of members of
+$A$, together with every number of rank below $a$. Then $I$ is a
+divisibility ideal and lies in ranks $0,\ldots,N-1$. Its minimal
+excluded elements are precisely $A$. Indeed they have ranks in $[a,N]$
+and each must be comparable with some member of $A$. Neither strict
+comparison is possible. Conversely every element of $A$ is minimally excluded.
+
+Call an ideal admissible if it contains all ranks below $a$ and none
+at or above $N$. For any such ideal its minimal excluded elements
+form an eligible antichain with weight
+\[
+ V(I)=\sum_{n\ge2}w(n)\big(
+ \mathbf 1_{n/p\in I\ \text{for every prime }p\mid n}
+ -\mathbf 1_{n\in I}\big).
+\]
+We call the first indicator the \emph{parent condition}.
+It fails automatically above rank $N$, so all sums converge absolutely.
+
+Suppose $p<q$ are primes and
+$T=\{u:pu\in I,\ qu\notin I\}$ is nonempty.
+For every $x\ge1$, deleting $p(T\cap[x,\infty))$ leaves a divisibility ideal.
+In fact any multiple $puv\in I$ of a deleted integer also has $quv\notin I$.
+Let $C$ consist of the $v$ for which $pv$ satisfies the parent condition
+and $v/\ell\in T$ for some prime $\ell\mid v$.
+Every parent condition lost in the deletion corresponds to some $v\in C$
+with $v\ge2x$. Both $pu$ and $qu$ have ranks in $[a,N-1]$ for $u\in T$,
+so deleting $pu$ or adding $qu$ respects the rank constraints.
+Optimality gives
+\[
+ \sum_{v\in C,\ v\ge 2x} w(pv)
+ \ge \sum_{u\in T,\ u\ge x} w(pu).
+\]
+The ratio $R(t)=w(qt)/w(pt)=(p/q)^s(h+\log(pt))/(h+\log(qt))$ is bounded and strictly increasing.
+For a real threshold $z\ge2$ take $x=z/2$. The measure on $v$
+thus dominates in every upper tail the measure on $2u$, including
+total mass. Summing against this increasing positive ratio gives
+\[
+ \sum_{v\in C}w(qv)\ge
+ \sum_{u\in T}w(pu)R(2u)>\sum_{u\in T}w(qu).
+\]
+But $I\cup qT$ is an ideal. For $u\in T$, the parent $u$ of $qu$
+belongs to $I$, and each $q(u/\ell)$ with $\ell\mid u$ prime belongs
+to $I$ or $qT$ since $p(u/\ell)\in I$. For $v\in C$, the parent condition at $qv$
+is newly satisfied. Indeed, $v\in I$, and for each prime $\ell\mid v$
+the relation $p(v/\ell)\in I$ implies $q(v/\ell)\in I\cup qT$.
+At least one such parent was missing. This contradicts optimality.
+Thus replacing a prime factor by any larger prime preserves membership in $I$.
+
+\paragraph{The last change of prime.}
+The ranks in $I$ are bounded by $N-1$. At each rank
+the nondecreasing tuples of prime indices arising in $I$ form an upper set
+in the componentwise order on nondecreasing tuples.
+There are only finitely many minimal tuples by Dickson's lemma.
+Indeed an infinite sequence has a nondecreasing subsequence in each
+successive coordinate, which precludes an infinite antichain.
+Take a bound for the indices in all these minimal tuples over all
+ranks (use zero if there are no indices). Replacing a prime above this
+bound by another above it cannot change which minimal tuples are
+dominated after sorting. Membership therefore remains unchanged.
+Let $m$ be the least prime $\ge p_0$ for which all slices
+$\{u:pu\in I\}$ with prime $p\ge m$ coincide.
+If $m=p_0$ then $I$ is a union of whole ranks and $A$ is a single rank.
+Otherwise let $r$ be the preceding prime and $Q=\{p:p\ge m\}$.
+
+Write $L_i$ for rank $i$ on $Q$, with $L_0=\{1\}$.
+For $d$ supported on primes less than $m$, let $k(d)$ be the least $i$
+such that $dL_i$ lies outside $I$. Thus $dL_i\subset I$ precisely for
+$i<k(d)$. For $p\le r$ prime, $k(dp)\le k(dr)\le\max(0,k(d)-1)$,
+by replacement. Since the slices at $m,r$ differ, some $u$ satisfies
+$mu\in I$ and $ru\notin I$. Factoring $u$ into its part $d$ below $m$
+and a member of $L_i$ gives $i+1<k(d)$ and $k(dr)\le i$.
+Take a divisibility-minimal
+$d$ for which $\ell=k(dr)<k(d)-1$, and set $k=k(d)$.
+Every prime $p\mid d$ satisfies
+$k(d/p)\ge k+1$ and $k(rd/p)=k(d/p)-1\ge k$.
+
+For any $\ell+1\le t<k$, deleting the sets $dL_t,\ldots,dL_{k-1}$
+leaves a divisibility ideal. No multiple of a removed element by a prime below $m$ lies in $I$
+as $k(dp)\le\ell$ for every $p\le r$. The lost parent conditions are
+exactly at $dL_{t+1},\ldots,dL_k$. Indeed a low-prime extension
+$dpL_j$, $j\ge t$, was already blocked by $dpL_{j-1}$, and all parents
+of $dL_{j+1}$ were present since $k(d/p)\ge k+1$.
+Next consider, from the original ideal, adding
+$rdL_\ell,\ldots,rdL_{t-1}$. This preserves the ideal and gains
+the parent conditions at $rdL_{\ell+1},\ldots,rdL_t$.
+All parents formed by removing low primes are present by
+$k(d)=k$ and $k(rd/p)\ge k$ for $p\mid d$.
+Both changes respect the rank restrictions. Indeed $rdL_\ell$ lies
+outside $I$, so $\Omega(d)+\ell+1\ge a$. Also $dL_{k-1}\subset I$,
+so $\Omega(d)+k-1\le N-1$. Writing $W$ for total weight and cancelling
+the intermediate terms in $V$ gives
+\[
+ W(dL_k)\ge W(dL_t), \qquad
+ W(rdL_t)\le W(rdL_\ell)\qquad(\ell<t<k).
+\]
+Put $y=h+\log d$ and $U_j(s,v)=W_{s,v}(L_j)$, so $U_0(s,v)=1/v$
+for $v>0$. Use $t=\ell+1$ for the deletion and $t=k-1$ for the addition.
+Cancelling $d^{-s}$ and $(rd)^{-s}$, respectively, gives
+\begin{equation}\label{forbidden}
+ U_k(s,y)\ge U_{\ell+1}(s,y),\qquad
+ U_{k-1}(s,y+\log r)\le U_\ell(s,y+\log r).
+\end{equation}
+The rest of the proof shows that these inequalities are incompatible.
+
+\section{Comparing layers with no small prime factors}\label{compare}
+
+\subsection{Transport from exponent one}
+
+Let $m\ge3$ be prime, $r$ the preceding prime, $b=\log r$, and
+$Q=\{p\text{ prime}:p\ge m\}$. For $j\ge0$ put
+\[
+ a_j(t)=\sum_{\substack{\Omega(n)=j\\ p\mid n\,\Rightarrow\,p\in Q}}n^{-t},
+ \qquad
+ U_j(s,h)=\int_0^\infty e^{-hu}a_j(s+u)\,du .
+\]
+Here $p$ denotes a prime, $a_0=1$ and $a_j=0$ for $j<0$.
+We use $t>1$, $s\ge1$ and $h\ge0$, with $h>0$ when $j=0$.
+The integral equals the sum of $n^{-s}/(\log n+h)$ on the same layer.
+
+\begin{lemma}\label{lem:rough-transport}
+Let $\ell\ge0$ and $k\ge\ell+2$ be integers.
+Set $g=k-\ell-1$, $d_j=a_j-a_{j-g}$ and $D_j=U_j-U_{j-g}$ for $j\ge g$.
+Suppose that for some $h_0>0$,
+\[
+ D_k(1,h_0)<0,\qquad D_{k-1}(1,h_0+b)>0 .
+\]
+Then for every $s\ge1$ and $h\ge0$,
+\[
+ U_k(s,h)\ge U_{\ell+1}(s,h)
+ \quad\Longrightarrow\quad U_{k-1}(s,h+b)>U_\ell(s,h+b).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{A determinant for differences.}
+For a summable list $x$ of at least two positive numbers with $\max x_i<1$,
+write
+\[
+ A_j=[z^j]\prod_i(1-x_i z)^{-1},\qquad C_j=A_j-A_{j-g},
+\]
+with negative indices zero. The log-concavity argument in Section~\ref{ratios}
+gives $A_j^2>A_{j-1}A_{j+1}$ for $j\ge1$. Thus $A_j/A_{j-g}$ decreases strictly
+for $j\ge g$. This ratio is eventually below one since $A_j\to0$ by
+convergence at $z=1$. Hence $C_j$ starts positive, has at most one zero
+and ends negative.
+
+We claim $C_j^2\ge C_{j-1}C_{j+1}$ for $j\ge1$.
+For any $v>0$ the sequence $E_i=C_i-vC_{i-1}$ has at most two changes
+of sign, ignoring zeros. The coefficients of $(1-z^g)(1-vz)$ have this
+property. Multiplication by $(1-xz)^{-1}$ preserves the bound, since
+the new coefficients are positive multiples of the partial sums of
+the old ones weighted by $x^{-i}$. Partial sums cannot have more sign
+changes than their summands. Pass to infinite lists by coefficientwise
+convergence, since any violation has a finite witness of strict signs.
+Failure of the claim would require three consecutive $C_i$ of the same
+strict sign with $C_j/C_{j-1}<v<C_{j+1}/C_j$ for some $v>0$.
+For positive terms $E_j<0<E_{j+1}$, followed by a negative $E_i$
+at the first nonpositive $C_i$. For negative terms $E_j>0>E_{j+1}$,
+preceded by a negative $E_i$ at the first negative $C_i$.
+Both contradict the bound since $E_0=1$.
+
+\emph{The ratio in the exponent.}
+Let $R=C_k/C_{k-1}$ wherever the denominator is nonzero.
+A superscript $+$ duplicates one variable $x_i$.
+Differentiating the generating function gives
+$\partial_{x_i} C_j=C^+_{j-1}$, and $C_j=C^+_j-x_i C^+_{j-1}$. Thus
+\[
+ \partial_{x_i}R=\frac{(C^+_{k-1})^2-C^+_k C^+_{k-2}}{C_{k-1}^2}\ge0,
+ \qquad
+ \sum_i x_i\partial_{x_i}R
+ = R+g\frac{A_{k-g}A_{k-1}-A_{k-1-g}A_k}{C_{k-1}^2}\ge R .
+\]
+The second identity follows by homogeneity of each $A_j$.
+For $x_p=p^{-t}$ write $R(t)=d_k(t)/d_{k-1}(t)$.
+These differentiations commute with summation locally for $t>1$
+since $\sum_p (1+\log p)p^{-t}$ converges locally uniformly and
+the fixed-degree coefficients with a duplicate are uniformly bounded
+there. Consequently when $R(t)>0$,
+\[
+ R'(t)=-\sum_{p\in Q} (\log p)x_p\partial_{x_p}R
+ \le -(\log m)R(t).
+\]
+In particular $e^{bt}R(t)$ decreases strictly on each common-sign
+interval of the two differences.
+
+For $j\ge g$ each $d_j(t)$ goes from positive to negative with a unique
+zero $t_j$. Indeed $a_j/a_{j-g}$ decreases strictly in $t$ by the same
+derivative argument applied to consecutive ratios of the $A_i$ and
+then taking products. Its endpoint limits are infinity and zero by
+$S^i/i!\le a_i\le S^i$, where $S=\sum_{p\in Q} p^{-t}$.
+Strict log concavity gives $t_k<t_{k-1}$.
+
+\emph{Transport of the zeros.}
+For fixed $j$, $a_j(1+u)\le(\log\zeta(1+u))^j$ for $u>0$, which
+gives an integrable bound near zero. At infinity $a_j(1+u)=O_j(2^{-ju})$
+for $j\ge1$. These bounds justify continuity up to $s=1$ by domination,
+including for $D_{k-1}$ when $\ell=0$ since its shift is at least $b>0$.
+For $1\le s<t_j$, the sign of $D_j(s,h)$ can change only from
+negative to positive as $h$ increases, and the change is strict.
+Indeed $e^{h(t_j-s)}D_j(s,h)$ has strictly positive derivative by the sign of
+$(t_j-s-u)d_j(s+u)$. It is eventually positive by integration over
+any closed nondegenerate subinterval of $(0,t_j-s)$.
+For $s\ge t_j$ the integral is negative.
+
+We have $D_k(s,h_0)<0$ for all $s\ge1$. Up to $t_k$ use
+\[
+ e^{-sh_0}D_k(s,h_0)=\int_s^\infty e^{-h_0 v}d_k(v)\,dv ,
+\]
+which decreases there. For $1\le s<t_k$ write $H(s)>h_0$ for the
+unique zero of $D_k(s,\cdot)$. It is continuous, and differentiable
+for $s>1$ since $\partial_h D_k>0$ there. We show that
+$G(s)=D_{k-1}(s,H(s)+b)$ stays positive. It starts positive by hypothesis.
+
+At a putative zero $1<s<t_k$, put $h=H(s)$, $c=R(s)>0$, and
+\[
+ B(u)=e^{bu}d_k(s+u)-c\,d_{k-1}(s+u).
+\]
+This function is negative for $0<u<t_k-s$ by the ratio inequality,
+and stays negative through $t_{k-1}-s$ by the opposed signs.
+Beyond that point both differences are negative and the same ratio
+inequality permits only a change from negative to positive.
+Since $\int_0^\infty e^{-(h+b)u}B(u)\,du=0$, the change occurs, and
+multiplying by $u$ makes the integral strictly positive. Hence
+\[
+ 0<\partial_h D_k(s,h)< c\,\partial_h D_{k-1}(s,h+b).
+\]
+At a zero of $D_j$ its $s$-derivative is $-d_j(s)$ by the shifted
+integral formula. Thus
+\[
+ G'(s)=-d_{k-1}(s)
+       +d_k(s)\frac{\partial_h D_{k-1}(s,h+b)}{\partial_h D_k(s,h)}>0 .
+\]
+This is impossible at the first zero of a function starting positive.
+Since $D_k(s,h)\ge0$ requires $s<t_k$ and $h\ge H(s)$, the strict
+sign rule for $D_{k-1}$ finishes the proof.
+\end{proof}
+
+\subsection{A uniform interval for prime cutoffs at least eleven}
+\label{sec:large-rough}
+
+\begin{lemma}\label{lem:large-rough}
+Let $m\ge11$ be prime, let $r$ be the preceding prime, and put
+\[
+ M=\log m,\qquad b=1.465,\qquad
+ \delta=\begin{cases}0.138 & (m=11),\\0.150 & (m\ge13).\end{cases}
+\]
+Write $U_j(1,h)$ for the sum of $1/(n(h+\log n))$ over integers with
+$\Omega(n)=j$ and all prime factors at least $m$, including $U_0(1,h)=1/h$.
+For every $j\ge0$,
+\[
+ U_{j+1}(1,bM)<U_j(1,bM),\qquad
+ U_{j+1}(1,2(1+\delta)M)>U_j(1,2(1+\delta)M).
+\]
+The two shifts differ by less than $\log r$.
+\end{lemma}
+
+\begin{proof}
+We first bound the error in approximating a weighted prime sum by an integral.
+Put $S(v)=\sum_{m\le p\le e^v}(\log p)/p$. We claim that
+\begin{equation}\label{eq:large-discr}
+ (v-(1+\delta)M)_+\le S(v)\le v-M+0.104M\qquad(v\ge M),
+\end{equation}
+where $x_+=\max(x,0)$. By Rosser and Schoenfeld \cite[Theorem 5]{RS},
+$\sum_{p\le e^v}1/p=\log v+B+E(v)$ with $|E(v)|\le1/(2v^2)$
+for $v\ge\log286$. Hence for $v\ge T\ge\log317$,
+\begin{equation}\label{eq:large-rs}
+ \left|\sum_{e^T<p\le e^v}\frac{\log p}{p}-(v-T)\right|
+ \le \frac1{2v}+\frac1{2T}+\int_T^v\frac{du}{2u^2}=\frac1T.
+\end{equation}
+For $m>317$, let $T$ tend to $M$ from below and use $1/M^2<0.104$.
+For $11\le m\le317$, take $T=\log317$. For every prime $m\le p\le317$
+we check the first line below, and for each $m$ we check the second.
+\[
+ \begin{split}
+ S((\log p)^-)&\ge\log p-(1+\delta)M,\qquad
+ S(\log p)\le\log p-M+0.104M,\\
+ T-(1+\delta)M+1/T&\le S(T)\le T-M+0.104M-1/T .
+ \end{split}
+\]
+These suffice since $S(v)-v$ decreases between consecutive jumps.
+The last line and \eqref{eq:large-rs} cover $v>T$.
+
+For $d\ge1$ and $t>0$ set
+$B_d(t)=\sum_{p\ge m}(\log p)p^{-d(1+t)}$.
+Since $B_1(t)=t\int_M^\infty S(v)e^{-tv}\,dv$,
+\eqref{eq:large-discr} gives
+\begin{equation}\label{eq:large-lap}
+ e^{-(1+\delta)Mt}\le tB_1(t)
+ \le e^{-Mt}(1+0.104Mt).
+\end{equation}
+For $d\ge2$ define $B_d(0)$ by the same convergent sum. With $K=2.32$,
+\begin{equation}\label{eq:large-repeats}
+ \sum_{d\ge2}K^{d-1}B_d(0)
+ =\sum_{p\ge m}\frac{K\log p}{p(p-K)}
+ \le\sum_{11\le p\le317}\frac{K\log p}{p(p-K)}
+       +\frac{K(1+1/T)}{317-K}
+ <0.105\log11 ,
+\end{equation}
+where $T=\log317$. Indeed, by \eqref{eq:large-rs} the tail of
+$\sum (\log p)/p^2$ beyond $317$ is at most
+$\int_T^\infty (v-T+1/T)e^{-v}\,dv=(1+1/T)/317$.
+
+Write $A_j(t)=a_j(1+t)$ for the sum of $n^{-1-t}$ over the same integers as $U_j$.
+In particular $A_0(t)=1$. The integral
+$U_j(1,h)=\int_0^\infty e^{-ht}A_j(t)\,dt$ converges for $h>0$, since
+$A_j(t)\le A_1(t)^j\le(\log\zeta(1+t))^j\le(\log(1+1/t))^j$.
+Counting the divisors $p^d$ of each integer gives
+\[
+ -A'_{j+1}(t)=\sum_{d=1}^{j+1}B_d(t)A_{j+1-d}(t).
+\]
+All the integrations below can be performed term by term by positivity.
+We have
+\begin{equation}\label{eq:large-avg}
+ U_{j+1}(1,h)=\int_0^1\!\int_0^\infty e^{-uht}(-t A'_{j+1}(t))\,dt\,du .
+\end{equation}
+Indeed $\int_0^1(\log n)/(\log n+uh)^2\,du=1/(\log n+h)$ for $n>1$.
+For the lower bound keep only $d=1$ and use \eqref{eq:large-lap} to obtain
+\[
+ U_{j+1}(1,h)\ge\int_0^1 U_j(1,(1+\delta)M+uh)\,du.
+\]
+At $h=2(1+\delta)M$ this exceeds $U_j(1,h)$ by strict convexity.
+
+To bound the other terms, put $I_j(L)=\int_0^\infty t e^{-Lt}A_j(t)\,dt$.
+For $j\ge1$ and $L\ge M$,
+\[
+ 2 I_j(L)\ge\int_0^\infty t e^{-Lt}(-t A'_j(t))\,dt
+ \ge I_{j-1}(L+(1+\delta)M)
+ \ge (1+\delta/2)^{-2} I_{j-1}(L+M).
+\]
+The first inequality uses $\log n/(L+\log n)\le1$ term by term.
+The second follows from \eqref{eq:large-lap}, and the third uses $L+M\ge2M$.
+Since $2(1+\delta/2)^2<K$, iteration gives
+\[
+ I_{j+1-d}(L+(d-1)M)\le K^{d-1}I_j(L)
+ \qquad(1\le d\le j+1).
+\]
+Use $B_d(t)\le e^{-dMt}B_d(0)$ for $d\ge2$, and apply this estimate
+at $L=M+uh$ in \eqref{eq:large-avg}. Together with
+\eqref{eq:large-lap} and \eqref{eq:large-repeats} it gives
+\[
+ U_{j+1}(1,h)\le\int_0^1
+ \big(U_j(1,M+uh)+c_j M I_j(M+uh)\big)\,du ,
+ \qquad c_0=0.104,\quad c_j=0.209\quad(j\ge1).
+\]
+
+Take $h=bM$. For each term let $x=(\log n)/M$, $A=x+1+b/2$ and
+$D=(x+1)(x+1+b)$. Then
+\[
+ \int_0^1\frac{du}{x+1+bu}\le\frac1A+\frac{b^2}{12AD},
+ \qquad \int_0^1\frac{du}{(x+1+bu)^2}=\frac1D.
+\]
+For the first bound expand about the midpoint. The series is
+$A^{-1}\sum_{k\ge0}(b/(2A))^{2k}/(2k+1)$, and $1/(2k+1)\le1/3$
+for $k\ge1$. It remains to check
+\[
+ (1-b/2)D-(b^2/12+c_j A)(x+b)>0.
+\]
+For $j=0$ substitute $x=0$. For $j\ge1$ we have $x\ge1$ and the
+quadratic has positive coefficients in $x-1$.
+This proves the first inequality in the lemma.
+
+Finally, $(2(1+\delta)-b)\log m<\log r$ follows from $r>m/2$
+for $m>317$ and direct evaluation for $11\le m\le317$.
+The script \texttt{lean/layers/large.py} checks all finite inequalities above
+with rational arithmetic. To bound $\log z$ it reduces $z$ by powers of
+two to $1\le y\le2$ and sets $a=(y-1)/(y+1)$. The expansion
+$2\sum_{k=0}^{11}a^{2k+1}/(2k+1)$ gives a lower bound for $\log y$,
+with error at most $2a^{25}/(25(1-a^2))$.
+\end{proof}
+
+\subsection{The cutoffs 3, 5 and 7}\label{sec:small}
+Here $s=1$. Abbreviate $U_j=U_j(1,h)$ when the shift is clear.
+The argument uses a uniform coefficient bound, followed by a finite check.
+All terminating decimals used in inequalities are exact.
+
+\begin{lemma}\label{small}
+For $m=3,5,7$ and all $\ell\ge0$, there exist $0<L<H<L+\log r$ such that
+\[
+ U_{\ell+1}(1,L)> U_k(1,L),\qquad
+ U_\ell(1,H)<U_{k-1}(1,H)\qquad(k\ge \ell+2).
+\]
+\end{lemma}
+\begin{proof}
+The following table specifies the shifts.
+\[
+\begin{array}{cccc}
+\toprule
+ m&\ell& L &H\\ \midrule
+ 3&0,1,2,3& 1.65,\ 1.65,\ 1.53,\ 1.41 & L+0.69\\
+ 3&4,5,6,7& 1.29,\ 1.17,\ 1.07,\ 0.97 & L+0.69\\
+ 3&\ge8&0.73&1.42\\
+ 5&\ge0&2.55&3.60\\
+ 7&\ge0&3.10&4.65\\
+\bottomrule
+\end{array}
+\]
+In the first two rows take entries in matching order.
+One reason to separate the first eight comparisons is that the crossing
+of adjacent odd layers drifts substantially with rank.
+
+\paragraph{Controlling all high ranks.}
+Put $\rho=2.8$ and, for $t>0$, write
+\[
+ F(z,t)=\prod_{p\ge m}(1-zp^{-1-t})^{-1},
+ \qquad G(z,t)=e^{-ht}t^z F(z,t).
+\]
+Use $0.73\le h\le4.65$. We claim that
+\begin{equation}\label{tail}
+ U_j = G(1,0)+2^{-j-1}G(2,0)(X_m-h)+E_j,\qquad
+ |E_j|\le 10^{13}\rho^{-j},
+\end{equation}
+where
+\[
+ X_m=2\left(\gamma+\sum_{p<m}\frac{\log p}{p-1}
+          -\sum_{p\ge m}\frac{\log p}{(p-1)(p-2)}\right).
+\]
+Here $G(z,0)$ denotes the continuous extension.
+For $0\le t\le1$ write $Z=t\zeta(1+t)$, $Z(0)=1$. Then
+\begin{align*}
+ \log G(z,t)={}&-ht+z\left(\log Z-\sum_{p<m}p^{-1-t}\right)\\
+ &+\sum_{a\ge2}\frac{1}{a}
+ \left(z^a\sum_{p\ge m}p^{-a(1+t)}-z\sum_p p^{-a(1+t)}\right).
+\end{align*}
+Differentiating at $(2,0)$ gives $G_t(2,0)=G(2,0)(X_m-h)$,
+using $Z'(0)=\gamma$. Also
+\[
+ G(1,0)=\prod_{p<m}(1-1/p),\quad
+ G(2,0)=G(1,0)^2\prod_{p\ge m}\left(1+\frac1{p(p-2)}\right)
+ >1/20.
+\]
+
+Here are bounds justifying the expansion with ample room in the constants.
+On $|z|\le\rho$, $0\le t\le1$, we have
+\[
+ |G|\le 10^6,\qquad |(\log G)_t|\le400,\qquad
+ |(\log G)_{tt}|\le 20000 .
+\]
+Indeed $1\le Z\le 2$ by the integral test. The formula
+$Z=1+t-t(1+t)\int_1^\infty \{x\}x^{-2-t}\,dx$
+bounds $|Z'|\le6$ and $|Z''|\le12$ using
+$\int_1^\infty(\log x)^i x^{-2}\,dx=i!$ for $i=0,1,2$.
+For the undifferentiated series use
+\[
+ \sum_{n\ge2}\sum_{a\ge2}\frac{1}{a n^a}\le\tfrac12,\qquad
+ \sum_{n\ge3}\sum_{a\ge2}\frac{(\rho/n)^a}{a}
+ \le\log 15-\rho/3+\frac{\rho^2}{6(1-\rho/4)}<6.2.
+\]
+With $\sum_{p<m}1/p<1.04$ these give the bound on $|G|$.
+For the first and second derivatives of the double sums, respectively, use
+$\sum_{a\ge2}v^a=v^2/(1-v)$ and
+$\sum_{a\ge2}a v^a\le 2v^2/(1-v)^2$, with
+$v=\rho/n$ or $1/n$. Use $1/(1-v)\le15$ or $2$ respectively,
+$\log n\le\sqrt n$, $\log^2 n\le 3\sqrt n$, and
+$\sum_{n\ge3} n^{-3/2}\le\sqrt2$, $\sum_{n\ge2} n^{-3/2}\le2$.
+These bounds also justify both differentiations uniformly.
+
+For $|z|<1$ integrate $e^{-ht}F(z,t)$ over $0<t<\infty$ to get
+$\sum_{j\ge0}U_j z^j$. Over $(0,1)$ subtract the first two Taylor terms of
+$G(z,t)$ before integrating against $t^{-z}$. This continues the sum to
+$|z|\le\rho$ apart from
+\[
+ \frac{G(z,0)}{1-z}+\frac{G_t(z,0)}{2-z}.
+\]
+The analytic remainder of the small-$t$ integral is bounded by
+$10^{11}/(3-\rho)$ since $|G_{tt}|\le 2\cdot10^{11}$.
+For $t\ge1$, $|F(z,t)|\le
+\exp(\rho\sum_{n\ge3}n^{-2}/(1-\rho/9))<10$.
+After replacing the two numerators by their values at the respective
+poles and subtracting those fractions, the resulting analytic function
+has modulus below $10^{13}$ on $|z|=\rho$.
+Cauchy's coefficient bound proves \eqref{tail}.
+
+The script \texttt{lean/layers/certify.py} bounds the three $X_m$ in
+$(0.81,0.84)$, $(3.00,3.04)$ and $(4.07,4.11)$, respectively.
+It sums through 10000 and bounds the remaining positive sum by
+$2(1+\log 10000)/10000$, using the integral test.
+Thus at the last three pairs of shifts $X_m-L>0.07$ and $H-X_m>0.07$.
+For $j\ge129$ we have
+\[
+ 10^{13}(1+\rho)\rho^{-j}<\frac{0.07}{20}\,2^{-j-1}.
+\]
+Consequently $U_j(1,L)<U_{j-1}(1,L)$ and $U_j(1,H)>U_{j-1}(1,H)$
+throughout this tail. For the first two rows \eqref{tail} gives
+$|U_j-1/2|<10^{-30}$ for $j\ge129$, using $G(2,0)<3$ by its product.
+
+\paragraph{Finite comparisons.}
+For the last three rows the script checks the same two adjacent signs
+for $9\le j\le128$ if $m=3$, and for $1\le j\le128$ otherwise.
+For each $\ell$ in the first two rows it checks
+\begin{align*}
+ U_{\ell+1}(1,L)&>\max\left(\{1/2+10^{-30}\}\cup
+      \{U_j(1,L):\ell+2\le j\le128\}\right),\\
+ U_\ell(1,H)&<\min\left(\{1/2-10^{-30}\}\cup
+      \{U_j(1,H):\ell+1\le j\le128\}\right).
+\end{align*}
+Together these comparisons and the tail bounds imply the lemma.
+
+Here are details of the numerical enclosure. Substitute $t=e^x$ in
+$U_j=\int_0^\infty e^{-ht}a_j(1+t)\,dt$. Apply the trapezoidal sum with
+step $1/14$ in $x$, retaining $-420\le x\le6$.
+The infinite grid has relative error at most
+\[
+ 12/(\exp(2\pi\cdot1.4\cdot14)-1)<10^{-52}.
+\]
+Indeed each summand of the integrand is $n^{-1}e^x\exp(-c e^x)$,
+$c=h+\log n$. Its Fourier transform at frequency $\xi$ in angular units
+has modulus at most $e^{-1.4|\xi|}/(nc\cos(1.4))$ by shifting the contour
+by $\pm1.4i$. The vertical ends vanish by exponential decay on the left
+and faster decay on the right. Apply Poisson summation to this smooth,
+rapidly decreasing function, sum the nonzero frequencies and use
+$\cos(1.4)>1/6$. Positivity allows addition of the bounds over $n$.
+
+For the left tail use
+$a_j(1+t)\le2^j F(1/2,t)\le2^j\sqrt{\zeta(1+t)}$
+by the Euler product. The omitted sum is at most
+$2^{130}e^{-210}<10^{-52}$ by integrating the increasing majorant
+$2^{129}e^{x/2}$ up to $-420$. For $x>6$, $a_j(1+t)\le\zeta(1+t)<2$.
+The decreasing majorant $2e^x\exp(-0.73e^x)$ gives a right tail
+below $3\exp(-0.73e^6)<10^{-52}$.
+
+At each node put $v=1+t$. First form the series for all primes,
+truncated after degree 128,
+\[
+ \exp\left(\sum_{j=1}^{128}\frac{z^j}{j}
+ \sum_{i\ge1}\frac{\mu(i)}i\log\zeta(ijv)\right).
+\]
+This is the Euler product by M\"obius inversion. Multiply it by
+$1-zp^{-v}$ for each excluded prime. For each $j$ the omitted terms
+with $ij>224$ in the inner sum total at most $3\cdot 2^{-224}$ in
+absolute value, since $\log\zeta(y)\le3\cdot2^{-y}$ for $y\ge2$.
+When $x<-120$ the integral test gives
+$0\le\log\zeta(1+t)+x\le t$.
+For integers $d\ge2$, the change from $\log\zeta(d)$ to
+$\log\zeta(d(1+t))$ is at most $3d e^{-120}$, since
+$\sum_{n\ge2}(\log n)n^{-2}<3$. The script encloses all operations
+with Arb ball arithmetic at 384-bit precision. If $Y$ encloses the
+finite grid result, widening by $10^{-51}(1+|Y|)$ covers both tails
+and the relative error. Every comparison uses strict separation.
+\end{proof}
+
+\subsection{Completion of the layer classification}
+\begin{proof}[Proof of Theorem~\ref{band}]
+If the maximizer is not a layer, Section~\ref{structure} gives $m>p_0$,
+$\ell\ge0$, $k\ge\ell+2$ and $y=h+\log d\ge0$ with
+\[
+ U_k(s,y)\ge U_{\ell+1}(s,y),\qquad
+ U_{k-1}(s,y+\log r)\le U_\ell(s,y+\log r).
+\]
+For $m\ge11$ use the two shifts $L,H$ of Lemma~\ref{lem:large-rough}.
+Summing the adjacent differences gives the comparisons of
+Lemma~\ref{small}, which covers the other cases. In all cases
+$U_k(1,L)<U_{\ell+1}(1,L)$ and $U_{k-1}(1,H)>U_\ell(1,H)$.
+Since $H<L+\log r$, the strict sign rule in the proof of
+Lemma~\ref{lem:rough-transport} preserves the second sign at $L+\log r$.
+That lemma with $h_0=L$ contradicts the two displayed inequalities.
+This proves Theorem~\ref{band} and hence Theorem~\ref{main}.
+\end{proof}
+
+\section{The transition from the primes to composite layers}\label{transition}
+Theorem~\ref{main} reduces the remaining part of Theorem~\ref{family}
+to a finite list of comparisons. We first identify which layers can
+meet the primes as $h$ increases.
+
+\begin{corollary}\label{crossing}
+Fix $s>1$. For each $2\le j\le J(s)$ with $P_j(s)>P_1(s)$,
+there is a unique $h_j(s)>0$ at which
+\[
+ W_{s,h_j(s)}(\cL_j)=W_{s,h_j(s)}(\cL_1).
+\]
+The primes maximize the shifted sum exactly for
+$0\le h\le\min_j h_j(s)$, with the minimum of the empty family
+interpreted as infinity. At a finite threshold the full list of
+maximizers is the primes and the layers realizing this minimum.
+\end{corollary}
+
+\begin{proof}
+At $h=h_*$ the primes are the unique maximizer at $s=1$ by
+Theorem~\ref{thm}. The support equivalence and Lemma~\ref{transfer}
+with multiplier $n^{1-s}$ give strict prime optimality at $s>1$
+and this shift, hence also at all smaller shifts.
+
+Fix $j\ge2$. If $P_j(s)\le P_1(s)$, Section~\ref{ratios} implies
+$P_j(s+u)<P_1(s+u)$ for every $u>0$, so integration in \eqref{lap}
+gives strict inequality at every finite shift. Otherwise
+$hW_{s,h}(\cL_i)\to P_i(s)$ for $i=1,j$ by dominated convergence.
+Thus a crossing exists by continuity. To prove uniqueness, let $u_0>0$
+be the unique point where $P_j(s+u_0)=P_1(s+u_0)$.
+The difference of these masses is positive before $u_0$ and negative
+afterwards. Increasing $h$ by $\delta>0$ multiplies the integrand of
+the difference by $e^{-\delta u}$. Comparing this multiplier to its
+value at $u_0$ shows that any nonnegative difference of the integrated
+sums becomes strictly positive. Theorem~\ref{main} now gives both the
+criterion and all its equality cases.
+\end{proof}
+
+For $s\ge\tau$ the cutoff is $J(s)=1$. Thus only the primes win, and
+letting $h\to\infty$ after multiplying the comparison by $h$ gives the
+pure power inequality as well. For $1<s<\tau$ the semiprimes are eligible,
+so the minimum in Corollary~\ref{crossing} is finite. Denote it by $H(s)$.
+Write $\CS$ for the maximum over primitive sets of composites. By
+Lemma~\ref{compress},
+\[
+ \CS=\max_{2\le j\le\max(2,J(s))}\ww(\cL_j).
+\]
+This function and $\PiS$ are continuous on $s>1$, $h\ge0$ by locally
+uniform summability over all integers, independently of the competing set.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{family}]
+For $k=1$ the case $s<1$ follows from Section~\ref{lower},
+and $s=1$ follows from Theorem~\ref{thm} and the support equivalence.
+For $s>1$ apply Corollary~\ref{crossing} and that equivalence.
+For $1<s<\tau$, the continuous difference $\CS-\PiS$ is strictly
+negative below $H(s)$ and strictly positive above it.
+
+These strict signs give continuity of the root by bracketing. Increasing $s$
+at the root also gives a strictly decreasing multiplier, so $H$ is strictly
+increasing. If $h>\hs$, a finite support violation exists at $s=1$ by
+\eqref{support} and Theorem~\ref{thm}. It persists just to the right,
+so $H(1+)=\hs$. At $s=\tau$ and any fixed finite $h$ the composite maximum
+is strictly smaller than the prime sum. Continuity gives $H(\tau-)=\infty$.
+
+At a permitted point with $k=1$ the only maximizing truncation in \eqref{cut} is
+the set of all primes through $x$. Indeed any other tied truncation can
+be extended by the primes above $x$, giving either a proper subset of
+the primes or a forbidden mixed optimizer. For $s=1$ use uniqueness from
+Theorem~\ref{thm}. The strict finite comparison for $k\ge2$
+was proved in Section~\ref{sec:k}. This completes the proof.
+\end{proof}
+
+In particular at $H(s)$ an infinite tie coexists with strict comparisons
+against every distinct finite truncation.
+
+\subsection{The semiprime range}
+For $\sigma\le s<\tau$, $H(s)$ is the unique positive solution of
+\begin{equation}\label{semis}
+ \sum_{p\le q}\frac{(pq)^{-s}}{h+\log(pq)}
+ =\sum_p\frac{p^{-s}}{h+\log p}.
+\end{equation}
+This follows from Lemma~\ref{compress}. The only maximizers at this
+crossing are the primes and the full semiprime layer.
+The following strict brackets come from the integral in Appendix~\ref{cert}.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+$s$&1.06&1.08&1.10&1.13\\\midrule
+$H(s)$&$(6.49,6.50)$&$(10.42,10.43)$&$(18.37,18.38)$&$(89.44,89.45)$\\
+\bottomrule\end{tabular}
+\end{center}
+
+\subsection{A finite test without a rank cutoff}
+Corollary~\ref{crossing} is the direct formula. A finite graph gives an error bound using only integers up to $N$. Let $V_N$ contain the composites up to $N$, optionally dropping
+ranks above $\max(2,J(s))$. Make left and right copies of each vertex. Give the
+edge from the source to $v_L$ and the edge from $v_R$ to the sink
+capacity $w(v)$. Add an edge $v_L\to u_R$ if $v$ properly divides $u$,
+of capacity greater than $W(V_N)$, where $w=\wt$ and $W=\ww$.
+If $c_N$ is the minimum cut capacity, put
+\[
+ C_N=W(V_N)-c_N,\quad
+ \Pi_N=W(\PP\cap[2,N]),\quad
+ E_N=\frac{N^{1-s}}{(s-1)(h+\log N)} .
+\]
+Then
+\begin{equation}\label{certC}
+ \big|(\CS-\PiS)-(C_N-\Pi_N)\big|\le E_N .
+\end{equation}
+Indeed the largest weight of a pair of subsets $L,R\subseteq V_N$ with
+no proper divisibility from $L$ to $R$ is $2W(V_N)-c_N$ by taking the
+left vertices on the source side and the right vertices on the sink side.
+Since $L\cap R$ is an antichain, this is at most $W(V_N)$ plus the largest
+antichain weight. Conversely, take $R$ to be the downward closure of any
+antichain, and $L$ the complement of its strict downward closure. This
+gives equality. Thus $C_N$ is precisely the finite composite maximum.
+Both omitted tails are between zero and $E_N$, by Lemma~\ref{compress}
+and the integral test. In particular the test works even without
+calculating $J(s)$.
+
+For $1<s<\tau$, one may use
+\[
+ H(s)=\sup\{h\in\mathbb Q_{\ge0}:\ \Pi_N-C_N>E_N\text{ for some }N\}.
+\]
+Reversing the two finite sums and taking the infimum gives the same number.
+For $s$ given to arbitrary precision, the next paragraph gives an initial
+bracket. Test the two interior trisection points in parallel, increasing
+$N$ and precision until one strict sign is certified. At least one point is
+off the boundary. Rounding each weight outwards to within $N^{-2}$ costs
+at most $1/N$ in each finite maximum, since every candidate has at most
+$N$ terms. The graph has polynomial size in $N$. Convergence can be slow
+near $s=1$.
+
+\paragraph{A bracket from the endpoints.}
+Put $b=\log2$ and $f(h)=b^{-1}\log((h+2b)/(h+b))$. We have
+\begin{equation}\label{bracketH}
+ \frac{b}{\exp(b(f(\hs)+1-s))-1}-b < H(s)
+ <\frac{b}{\exp(b(\tau-s))-1}-b .
+\end{equation}
+Set $H(1)=\hs$, $H(\tau)=\infty$ and $f(\infty)=0$. For $1\le s<s'\le\tau$
+we claim $f(H(s))-f(H(s'))>s'-s$. Taking either endpoint and inverting
+the decreasing function $f$ gives \eqref{bracketH}.
+
+To see this, take a composite set tying the primes at $s'$,
+using the pure semiprime sum at $\tau$. To transfer from $s$ to $s'$
+on this boundary the multiplier at $n=e^x$ is
+\[
+ r(x)=e^{-(s'-s)x}\frac{x+H(s)}{x+H(s')},
+\]
+where we omit the denominator at $\tau$. Its logarithm is strictly
+concave. If $s'-s\ge f(H(s))-f(H(s'))$, then $r(b)\ge r(2b)$.
+Thus $r$ decreases strictly from $2b$ onwards, and $r(\log3)>r(2b)$.
+Temporarily use $r(2b)$ at both 2 and 3. The resulting multiplier is
+nonincreasing, so the primes still win by Lemma~\ref{transfer}.
+Restoring the actual multipliers gives a strict gain for the primes
+against the tying composite set, a contradiction.
+
+\paragraph{Separation from the crossing.}
+Put $H=H(s)$. For any composite
+antichain $B$, the cutoff difference at $H$ is at least $w_{s,H}(2)$
+on $2\le x<4$. Transfer with $(H+\log x)/(h+\log x)$, using an optimizer
+at $h$ for $h<H$ and a tying composite set at $H$ for $h>H$.
+In the latter case the multiplier increases and the sign reverses
+because the limiting difference at $H$ is zero. This gives
+\begin{equation}\label{margin}
+ |\CS-\PiS|\ \ge\
+ \frac{w_{s,H}(2)\,b\,|h-H|}{(h+b)(h+2b)} .
+\end{equation}
+The same observation proves that the derivative with respect to $h$
+of the left side of \eqref{semis} minus its right side is positive at a root.
+Thus $H$ is real analytic on $(\sigma,\tau)$ by local normal convergence
+and the implicit function theorem. The bound on $f(H(s))-f(H(s'))$
+also gives $H'(s)\ge(H(s)+b)(H(s)+2b)$ there.
+
+\subsection{The pole at the power threshold}
+\begin{proposition}\label{rightprop}
+
+As $s\uparrow\tau$,
+\begin{equation}\label{right}
+ H(s)=\frac{1}{\tau-s}-\frac{D_2}{2D_1}+O(\tau-s),\qquad
+ D_i=\sum_{\Om(n)=2}\frac{\log^i n}{n^\tau}
+       -\sum_p\frac{\log^i p}{p^\tau}>0\quad(i=1,2).
+\end{equation}
+\end{proposition}
+\begin{proof}
+At the right end let $u=1/H(s)$ and $\delta=\tau-s$.
+The prime minus semiprime partial sums at $\tau$ are nonnegative by
+the pure power comparison above and the support argument, and positive on $[2,4)$.
+The totals agree. Partial summation with the increasing functions $\log^i x$
+gives $D_i>0$ (the boundary terms vanish by the power tail).
+In \eqref{semis} multiply by $H(s)$ and expand
+$e^{\delta L}/(1+uL)$, $L=\log n$. This gives
+\[
+ 0=D_1(\delta-u)+D_2(\delta^2/2-\delta u+u^2)+O((\delta+u)^3).
+\]
+Taylor remainders are summable uniformly by comparison with
+$n^{-(1+\tau)/2}(1+\log^3 n)$ for small $\delta,u\ge0$.
+First $u\sim\delta$, then $u=\delta+(D_2/(2D_1))\delta^2+O(\delta^3)$.
+This proves \eqref{right}.
+\end{proof}
+
+\section{Which layers meet the primes near exponent one?}
+\label{endpoint}
+The reduction to whole layers makes it possible to locate the maximizing
+composite ranks near the Farhi threshold. The integrality of the rank
+affects even the leading term of the displacement.
+
+By Theorem~\ref{thm}, $W_{1,h_*}(\cL_j)<1$ for each $j\ge2$.
+The deficit tends to zero, whereas the cost of raising the exponent
+eventually grows with rank in the range of interest. We balance these
+two costs and then minimize over the integers.
+
+\begin{theorem}\label{endpointthm}
+Let $\epsilon\downarrow0$, $s=1+\epsilon$, $T=\log(1/\epsilon)$ and
+$b=\log2$. Define $y>1$ by $y-1=\log(2y)$ and put
+\[
+ c=\frac{5}{2(y-1)},\qquad z_*=\frac1y,\qquad
+ R_T=\frac{T}{y}+c\log T,\qquad
+ B_T=e^{-bT/y} T^{2-bc}.
+\]
+Every composite layer tying the primes at $h=H(1+\epsilon)$ has rank
+$j=R_T+O(1)$. In addition,
+\begin{equation}\label{period}
+ H(1+\epsilon)-h_*=
+ \frac{B_T}{d_*}\big(\Phi(R_T)+o(1)\big),\qquad
+ d_*=\sum_p\frac{1}{p(\log p+h_*)^2},
+\end{equation}
+where $\Phi$ is a positive, nonconstant, continuous function of period one.
+More explicitly, with $P_o=G(2,0)$ from Section~\ref{sec:small} for $m=3$,
+\[
+ D(z)=\prod_p\frac{(1-1/p)^z}{1-z/p},\quad
+ A=\frac{bP_o}{4y^2},\quad C=\frac{D(z_*)}{(1-z_*)\sqrt{2\pi z_*}}.
+\]
+Then
+\[
+ \Phi(v)=\min_{j\in\mathbb Z}\{A\,2^{v-j}+C\, y^{j-v}\}.
+\]
+\end{theorem}
+\begin{proof}
+Write $h=H(s)$, so $h\to h_*$ by Theorem~\ref{family}.
+
+\paragraph{The cost of a finite rank.}
+We need the leading term of the translated layer deficit, uniformly for
+$h$ near $h_*$. Gorodetsky, Lichtman and Wong \cite{GLW} obtained the
+unshifted leading term. We derive the estimate from the odd layers,
+using the same Euler factor that enters Theorem~\ref{thm:layers}.
+For every $v\ge h_*/2$ the odd-layer
+formula \eqref{tail} with shift $v$ holds with
+$E_i=O((1+v)^{\rho-1}\rho^{-i})$, $\rho=2.8$.
+To check this dependence on $v$, write $G(z,t)=e^{-vt}G_0(z,t)$.
+The first two derivatives of $G_0$ are uniformly bounded on
+$|z|\le\rho$, $0\le t\le1$ by the same estimates.
+After constant and linear terms are subtracted the remainder is
+$O((1+v)^2t^2)$ up to $t=(1+v)^{-1}$ and $O((1+v)t)$ thereafter.
+Integrating these against $t^{-\rho}$ gives $O((1+v)^{\rho-1})$.
+The pole subtractions cost $O(1+v)$ on the circle, and the large-$t$
+integral is uniformly bounded.
+
+Splitting by the exact power $2^i$ and writing $U$ for the odd layers gives
+\begin{align*}
+ W_{1,h}(\cL_j)
+ &=\sum_{i=0}^j 2^{-i}U_{j-i}(1,h+ib)\\
+ &=1-2^{-j-1}+P_o2^{-j-1}\sum_{i=0}^j(X_3-h-ib)
+     +O\big((1+j)^{\rho-1}2^{-j}\big).
+\end{align*}
+Indeed the errors sum by the geometric factor $(2/\rho)^{j-i}$.
+Thus
+\begin{equation}\label{finitecost}
+ 1-W_{1,h}(\cL_j)\sim (bP_o/4)j^2 2^{-j}.
+\end{equation}
+
+\paragraph{The cost of raising the exponent.}
+Changing the lower limit of integration gives exactly
+\[
+ W_{1+\epsilon,h}(\cL_j)=e^{h\epsilon}
+ \left(W_{1,h}(\cL_j)-I_j\right),\qquad
+ I_j=\int_0^\epsilon e^{-ht}P_j(1+t)\,dt .
+\]
+For $j=R_T+O(1)$ we claim
+\begin{equation}\label{expcost}
+ I_j\sim\frac{D(z_*)}{1-z_*}\,\frac{e^{-T}T^j}{j!}.
+\end{equation}
+For $x\ge T$ expand
+\[
+ \sum_{j\ge0}P_j(1+e^{-x})z^j=e^{xz}D_x(z).
+\]
+Here $D_x(z)\to D(z)$ uniformly on $|z|\le1$ by the zeta factorization
+in Section~\ref{sec:small}, now with all primes and zero shift.
+In particular the Taylor coefficients $d_i(x)$ of $D_x$ are uniformly
+bounded. Extracting coefficients gives
+\[
+ \frac{j!P_j(1+e^{-x})}{x^j}=
+ \sum_{i=0}^j d_i(x)\frac{j(j-1)\cdots(j-i+1)}{x^i}.
+\]
+The terms are bounded by a constant times $\theta^i$ for any fixed
+$z_*<\theta<1$ and large $T$. At $x=T+u$ for fixed $u\ge0$ the sum
+therefore tends to $D(z_*)$. In $I_j$ substitute $t=e^{-(T+u)}$.
+After division by $e^{-T}T^j/j!$ the remaining factors
+$e^{-ht}e^{-u}(1+u/T)^j$ tend to $e^{-(1-z_*)u}$ and are bounded by
+$e^{-(1-\theta)u}$. Dominated convergence proves \eqref{expcost}.
+
+By Stirling's formula, uniformly for bounded $v=j-R_T$,
+\[
+ \frac{e^{-T}T^j}{j!}=
+ \frac{B_T}{\sqrt{2\pi z_*}}\big(y^v+o(1)\big).
+\]
+Indeed the exponent $-T+j(1+\log(T/j))$ at $j=T/y$ equals $-bT/y$,
+its derivative there is $\log y$, and $c\log y-1/2=2-bc$.
+Together with \eqref{finitecost}, \eqref{expcost} and $\epsilon=o(B_T)$
+this gives
+\begin{equation}\label{profile}
+ \frac{1-W_{1+\epsilon,h}(\cL_j)}{B_T}
+ = A\,2^{-v}+C\,y^v+o(1).
+\end{equation}
+
+\paragraph{Why distant ranks cannot win.}
+A nearest integer to $R_T$ has deficit $O(B_T)$ by \eqref{profile}.
+Every fixed composite rank has a positive limiting deficit by strictness
+at $h_*$. Thus the rank of a winning composite layer tends to infinity.
+Since raising the exponent decreases the weight, \eqref{finitecost}
+and eventual decrease of $j^2 2^{-j}$ exclude $j\le R_T-K$ for
+a sufficiently large fixed $K$. Indeed the deficit at that scale is
+bounded below by a constant times $2^K B_T$.
+
+For the other side, $\sum_p p^{-1-e^{-x}}\ge x-C_0$ for some fixed
+$C_0>0$ by the Euler product, since the prime power terms beyond
+first order are bounded. Expanding the $j$th power of the prime sum
+gives $P_j(1+e^{-x})\ge(x-C_0)^j/j!$ for $x\ge T>C_0$.
+Consequently
+\[
+ I_j\ge e^{-h\epsilon-C_0}\int_{T-C_0}^\infty
+                   e^{-u}\frac{u^j}{j!}\,du .
+\]
+The integral increases with integer $j$ by integration by parts.
+At $j=\lceil R_T+K\rceil$ its first unit interval already gives a
+lower bound by a constant times $B_T y^K$, by the same Stirling estimate
+and $(1-C_0/T)^j\to e^{-C_0/y}$. The constant is independent of fixed
+$K$ for all sufficiently large $T$ depending on $K$.
+Since $W_{1,h}(\cL_j)\le1$ for every composite rank,
+$1-W_{1+\epsilon,h}(\cL_j)\ge I_j-O(\epsilon)$.
+This excludes all $j\ge R_T+K$ for sufficiently large $K$.
+
+\paragraph{Taking the minimum.}
+The profile tends to infinity in both directions, so its minimum
+over integers also uses only bounded offsets. Hence the least composite
+deficit is $B_T(\Phi(R_T)+o(1))$. The function $\Phi$ is continuous and
+periodic by local finiteness and reindexing. The profile in a real offset
+is positive and strictly convex with a unique minimum. Some translates
+of the integer lattice contain that point, while others miss it,
+so $\Phi$ is nonconstant.
+
+At the tie the prime deficit equals this least composite deficit.
+The difference of the prime sums at exponents $1$ and $1+\epsilon$
+is $O(\epsilon T)$ uniformly in $h\ge0$. For $\log p\le1/\epsilon$
+bound the difference by $\epsilon/p$ per term, and for the rest by
+$1/(p\log p)$. Partial summation with $\pi(x)\ll x/\log x$ gives
+the claimed order, which is $o(B_T)$.
+Finally $1-W_{1,h}(\cL_1)\sim d_*(h-h_*)$ by termwise
+differentiation at $h_*$. This proves \eqref{period}.
+\end{proof}
+
+\section{Large minimum and sharp corrections}\label{sec:minimum}
+We return to ordinary primitive sets at $s=1$. At a fixed shift,
+high layers approach mass one. How far can we increase each summand
+while keeping every set of sufficiently large minimum strictly below one?
+We give the optimum constant and then determine the next threshold.
+Erd\H{o}s, S\'ark\"ozy and
+Szemer\'edi \cite[eq.~(20)]{ESS} asked whether
+\[
+ S(X):=\sup_{\substack{A\subset[X,\infty)\\ A\ {\rm primitive}}}
+ F_0(A)\le 1+o(1).
+\]
+Alexeev, Barreto, Li, Lichtman, Price, Shah, Tang and Tao
+\cite[Theorem 1.1]{A} proved $S(X)\le 1+O(1/\log X)$.
+Their Remark 4.1 reports N.~Sothanaphan's refinement to
+$1+\gamma/\log X+O(1/\log^2 X)$ and suggests further improvement.
+Kim \cite[Theorem~1.1]{kim} obtains the sharp integer cutoff $9$ for the
+ordinary sum and bounds the deficit using weighted sums over the set
+and its multiples. We determine the sharp coefficients of a growing
+correction to the summand, including the threshold for the next-order term.
+
+Write $b=\log 2$, let $\gamma$ denote Euler's constant and put
+\begin{equation}\label{eq:constants}
+  \kappa=\gamma+b,\qquad
+  S_o=\sum_{p>2}\frac{\log p}{(p-1)(p-2)},\qquad
+  C_*=-2\kappa+2S_o-3b-2b\log(2b),
+\end{equation}
+where $p$ runs over primes.
+For $L=\log n>1$, $Y=\log L$, define
+\[
+  \omega_C(n)=\frac1{nL}+
+   \frac{2b(Y-\log Y)+C}{nL^2}.
+\]
+
+\begin{theorem}\label{thm:main}
+For all sufficiently large $X$ and all primitive $A\subset[X,\infty)$,
+\[
+    \sum_{n\in A} \omega_{C_*}(n)<1.
+\]
+For every $C>C_*$ there are arbitrarily large integers $k$ with
+$\sum_{\Om(n)=k} \omega_C(n)>1$.
+\end{theorem}
+
+\begin{corollary}\label{cor:exact}
+For all sufficiently large $X$ one has $S(X)=1$, and no primitive
+set attains the supremum. For the ordinary sum one can take $X=1000$, even with $\log n$
+replaced by $\log n-0.01$. The same conclusion about the supremum
+holds for all sufficiently large $X$ for the weights $\omega_C$ for
+every fixed $C\le C_*$.
+\end{corollary}
+\begin{proof}
+For sufficiently large $X$ the upper bounds follow by comparison.
+The explicit bound for $X=1000$ is proved in Appendix~\ref{cutoff}.
+The primitive layers
+$\cL_k$ lie in $[2^k,\infty)$ and $F_0(\cL_k)\to1$
+by \cite{GLW,K}. Alternatively, the second part of Theorem~\ref{thm:main}
+alone gives the lower bounds, since $n(\log n)\omega_C(n)\to1$ uniformly
+on $\cL_k$ as $k\to\infty$.
+\end{proof}
+
+Theorem~\ref{thm:layers} gives a more precise converse. In the
+supercritical case $C>C_*$ every sufficiently high layer violates
+the inequality. At the endpoint the deficit on the $k$th layer has
+order $2^{-k}(\log k)^2$. At the next scale,
+Theorem~\ref{thm:next} shows that one can further add
+$D\log Y/(nL^2Y)$ exactly when $D<4b$.
+
+\subsection{The role of the prime two}
+We again construct a process on divisibility chains. This time it
+is convenient to count exits from states instead of entrances.
+A finite differentiation argument in
+Section~\ref{sec:short} gives the required inequality directly. Modifying
+only finitely many tails of the exponent of $2$ already proves
+$S(X)=1$ eventually. To find the sharp correction, we must also account
+for the other primes.
+In the layer generating function the factor $(1-z/2^{1+t})^{-1}$
+becomes singular at $(z,t)=(2,0)$. In the proof of the upper bound, the odd-prime correction
+in \eqref{eq:d} contains a factor $1/(p-2)$, so it cannot apply at $2$. We instead solve a differential equation in
+the scaled exponent $x=t v_2(n)\log 2$ and correct its discrete
+difference. This gives both iterated logarithms in the theorem.
+The odd primes contribute the convergent series in \eqref{eq:constants}.
+
+\subsection{A product inequality and the exact tail bound}\label{sec:short}
+We now turn to Theorem~\ref{thm:main}. The parameter $t$ again
+decreases toward zero. The exponents need no longer be geometric.
+The expression $J_t(n)$ below measures the probability per unit time
+of leaving $n$ by increasing one exponent. For the upper bound it
+suffices to integrate over a short interval at zero.
+
+For each prime $p$ let $T_{p,j}(t)$, $j\ge0$, be tails of a probability
+distribution on $\{0,1,\dots\}$ for $0<t\le\delta$. Thus $T_{p,0}=1$,
+$T_{p,j}\downarrow0$ as $j\to\infty$, and we write
+\[
+ q_{p,j}=T_{p,j}-T_{p,j+1}>0,\qquad u_{p,j}=-T'_{p,j+1}.
+\]
+Suppose that the tails are locally absolutely continuous and
+nonincreasing in $t$, so that $u_{p,j}\ge0$ almost everywhere.
+For $h_p=v_p(n)$ put
+\begin{equation}\label{eq:flux}
+ Q_t(n)=\prod_p q_{p,h_p},\qquad
+ J_t(n)=Q_t(n)\sum_p\frac{u_{p,h_p}}{q_{p,h_p}}.
+\end{equation}
+\begin{lemma}\label{lem:flux}
+Suppose that for each $n$ the product in \eqref{eq:flux} is positive
+and the sum finite for almost every $t\in(0,\delta]$.
+Then for every primitive set $A$,
+$\sum_{n\in A}\int_0^\delta J_t(n)\dd\le1$.
+\end{lemma}
+\begin{proof}
+Take $A$ finite and restrict the primes to a finite set containing
+all prime divisors of its members. In the resulting exponent lattice
+let $D$ be the finite set of divisors of members of $A$. Differentiate
+the product measure of $D$ with respect to $t$. Since
+$q'_{p,j}=u_{p,j}-u_{p,j-1}$ with $u_{p,-1}=0$, adjacent terms cancel.
+The remaining sum is over $n\in D$ and primes $p$ for which $pn\notin D$.
+Each term is $Q_t(n)u_{p,h_p}/q_{p,h_p}$. All terms are nonnegative
+and every $n\in A$ contributes a term for every prime under consideration, by maximality.
+Integrating from $\ep$ to $\delta$ gives an upper bound of $1$.
+Pass to all primes by Fatou's lemma and let $\ep\downarrow0$.
+Taking the supremum over finite subsets proves the assertion.
+\end{proof}
+
+\subsection{The exact tail bound}
+To prove Corollary~\ref{cor:exact} for $F_0$ one can keep the usual zeta distribution
+at every odd prime. This also illustrates the freedom to redistribute
+mass among powers of $2$. Use the normalization $W=W_1/2$, so
+\begin{equation}\label{eq:W}
+ Z(t)=(1-2^{-1-t})\zeta(1+t),\qquad
+ W(t)=\frac1{2Z(t)}=t-\kappa t^2+O(t^3).
+\end{equation}
+Use $T_{p,h}=p^{-h(1+t)}$ for $p>2$. For $e\ge0$ set
+\[
+ r_e=\frac{b}{2}e(13-e)_+,\qquad
+ B_e=1-\tfrac12t r_e,\qquad T_{2,e}=2^{-e} B_e,
+\]
+where $s_+=\max(s,0)$. Take $\delta$ sufficiently small that all
+$B_e>1/2$. If $n=2^e m$ with $m$ odd and $l=\log m$, then
+\begin{equation}\label{eq:simpleflux}
+ nJ_t(n)\ \ge\ \exp(-lt)
+ \{ W'(t)(2B_e-B_{e+1})-W(t)B'_{e+1}\}.
+\end{equation}
+Indeed the sum of the odd rates in \eqref{eq:flux} is at least
+$\sum_{p>2}(\log p)/(p^{1+t}-1)=W'/W$.
+The integral on the right is
+\[
+ \frac1l+\frac{r_{e+1}-r_e-2\kappa}{l^2}+O(l^{-3})
+ \qquad(l\to\infty).
+\]
+For $e\le12$ we have $r_{e+1}-r_e+eb=6b>2\kappa$.
+For $e\ge13$ the right side of \eqref{eq:simpleflux} is
+$\exp(-lt) W'(t)$, independent of $e$. Its integral exceeds
+$1/(l+13b)$ once $l$ is large. For bounded $l$ the integral is
+bounded below by a positive constant, which suffices as $e\to\infty$.
+Thus $n\int_0^\delta J_t(n)\dd>1/\log n$ for all sufficiently large
+$n$. Apply Lemma~\ref{lem:flux} and the layer lower bound.
+Replacing $13$ by any sufficiently large fixed integer gives the
+same upper bound for the summands $1/[n(\log n-a)]$ with any fixed
+real $a$.
+
+\section{The local corrections}\label{sec:local}
+\subsection{The exponent of two}\label{sec:two}
+We now prove Theorem~\ref{thm:main}. We use $H=\log(1/t)$ throughout and
+take $\delta>0$ sufficiently small. All estimates as $t\downarrow0$
+are uniform in the exponents under the indicated restrictions.
+Write $e=v_2(n)$ and $x=bet$. In this section $e$ is an integer
+index and we use $\exp$ for the exponential function where needed.
+
+As in \eqref{eq:simpleflux}, let $T_{2,e}=2^{-e}B_e(t)$ and write
+\[
+ C_e=2B_e-B_{e+1},\qquad D_e=W'C_e-W B'_{e+1}.
+\]
+The leading expression is $C_e-tB'_{e+1}$. Substituting a function
+$F(x)$ for $B_e$ and ignoring the shift $e\mapsto e+1$ suggests
+$F-xF'=\exp(-x)$. We use the bounded solution and a correction $G$,
+defined by
+\begin{align}
+ F(x)&=\int_1^\infty \exp(-xu)\frac{du}{u^2},\qquad
+ E(x)=\int_x^\infty\frac{\exp(-u)}u\,du, \nonumber\\
+ G(e,H)&=(e+2H)\log(e+2H)-e\log e-2H\log(2H),\label{eq:G}\\
+ B_e(t)&= F(x)+bt\exp(-x)G(e,H).\label{eq:B}
+\end{align}
+Here $0\log0=0$. For $x>0$ we have $F'=-E$ and
+$F-xF'=\exp(-x)$. At zero we use $xE(x)\to0$. Also
+\begin{equation}\label{eq:Gident}
+ G_H(e,H)=2\log(1+e/(2H)),\qquad
+ G(e+1,H)-G(e,H)=\int_e^{e+1}\log(1+2H/u)\,du.
+\end{equation}
+In particular $G$ is increasing and concave in $e$.
+Define the constant and error allowance
+\[
+ \beta_0=-2\kappa-b(1+2\gamma+2\log(2b)),\qquad
+ R(x,H)=\tfrac14 H^2\min(x,1)\,{\bf1}_{x\ge H^{-4}}.
+\]
+
+\begin{lemma}\label{lem:two}
+The tails \eqref{eq:B} satisfy the hypotheses of Lemma~\ref{lem:flux}.
+For $e\le t^{-2}/b$ one has
+\begin{align}
+ \exp(x) C_e &\le 1+O(tH^2),\label{eq:Cup}\\
+ \exp(x) C_e &\ge 1-O\bigl(\min\{1,x(1+|\log x|)\}\bigr),
+                    \label{eq:Clo}\\
+ \exp(x)D_e &\ge 1+t\left\{2b(H-\log H)+\beta_0+
+                            R(x,H)-O(H^{-2})\right\}.\label{eq:D}
+\end{align}
+At $x=0$ the error in \eqref{eq:Clo} is interpreted as zero.
+\end{lemma}
+
+\begin{proof}
+First, $B_0=1$. For $e\ge1$ the concavity of $G$ gives
+$G(e+1,H)\le2G(e,H)$, so $C_e\ge F(x)>0$. We check monotonicity in
+$t$. Direct differentiation gives
+\[
+ t B'_e=-xE(x)+bt\exp(-x)\bigl((1-x)G(e,H)-G_H(e,H)\bigr).
+\]
+This is nonpositive for $x\ge1$. For $0<x<1$ it suffices to have
+$G(e,H)/e\le\exp(x)E(x)$. The identity
+\[
+ \exp(x)E(x)=\int_0^\infty\frac{\exp(-u)}{x+u}\,du
+ \ge-\gamma-\log x
+\]
+follows for the inequality by differentiating
+$\exp(x)E(x)+\log x$ and using its limit $-\gamma$ at zero.
+For $1\le e\le H^2$ the right side of the desired comparison is at
+least $H-O(\log H)$, while
+\[
+ G(e,H)/e=\log(1+2H/e)+(2H/e)\log(1+e/(2H))
+ \le \log(1+2H)+1.
+\]
+For $e>H^2$ the same quotient is $O((\log H)/H)$ by concavity,
+and the integral is bounded below by its value at $1$.
+Thus $B_e$ is nonincreasing and $0<B_e\le1$ by its limit at zero.
+This proves the tail conditions, including $C_0\ge1$.
+
+For $e\le t^{-2}/b$ we have $G(e+1,H)=O(H^2)$.
+Put $y=x+bt$. Since $E$ is decreasing,
+$\exp(x)(F(x)-F(y))=O(tH)$, using
+$\int_0^{bt} E(u)\,du=O(tH)$ for $x\le1$ and
+$\exp(x) E(x)\le 1/x$ for $x>1$. Together with
+$\exp(x)F(x)=1-x\exp(x)E(x)$ and $C_e\ge F(x)$, this proves
+\eqref{eq:Cup}--\eqref{eq:Clo}.
+
+For the sharper estimate write $M_e=C_e-t B'_{e+1}$.
+The contribution of $F$ to $M_e$ is
+\begin{align*}
+ &2F(x)-F(y)-yF'(y)
+ =\exp(-x)+\int_x^y(2E(v)-\exp(-v))\,dv\\
+ &\qquad\ge\exp(-x)+bt\exp(-y)
+  \left(2H-2\log b-2\gamma
+       -2\int_e^{e+1}\log u\,du-\exp(bt)\right).
+\end{align*}
+Here $E(v)\ge \exp(-y)(-\gamma-\log v)$ even when the latter
+quantity is negative. The contribution of $G$, divided by
+$bt\exp(-y)$, is exactly
+\[
+ G_H(e+1,H)-2\bigl(G(e+1,H)-G(e,H)\bigr)
+ +yG(e+1,H)+2(\exp(bt)-1)G(e,H).
+\]
+By \eqref{eq:Gident} the first two terms, combined with
+$-2\int_e^{e+1}\log u\,du$, give at least $-2\log(2H)$.
+Indeed $\log(u+2H)\le\log(e+1+2H)$ on the interval.
+When $x\ge H^{-4}$, we also have
+\[
+  G(e+1,H)\ge2H\log\bigl(1+(e+1)/(2H)\bigr)\ge H^2
+\]
+for large $H$. As $b>1/2$, these inequalities give
+\[
+ \exp(x)M_e\ge
+ 1+t\{2b(H-\log H)+\beta_0+2\kappa+R(x,H)-O(tH)\}.
+\]
+Finally $D_e=(W/t)M_e+(W'-W/t) C_e$. Since
+$W/t=1-\kappa t+O(t^2)$ and $W'-W/t=-\kappa t+O(t^2)$,
+\eqref{eq:Cup} gives \eqref{eq:D}. The bound $R(x,H)\ll H^2$
+keeps the error uniform.
+\end{proof}
+
+\subsection{The odd prime exponents}
+Using the unmodified odd zeta law would give $\beta_0$ in
+\eqref{eq:D}. We need an additional $2S_o$. For an odd prime $p$,
+write $\ell=\log p$ and $r=p^{-1-t}$. We suppress $p$ in subscripts
+when working with one prime. Define
+\begin{equation}\label{eq:d}
+ \delta_p=\frac{\ell}{p-2},\qquad
+ a_h=\frac{\ell}{p^2}\frac{(p/2)^h}{(H+1+h)^3},\qquad
+ d_h=(h\delta_p-a_h)_+,\qquad
+ T_{p,h}=r^h(1-td_h).
+\end{equation}
+A dot denotes differentiation in $H$ with $p,h$ fixed. We use the
+values away from the countable set of breakpoints. The subtraction
+of $a_h$ makes $d_h$ vanish for large $h$. Its denominator also
+accounts for the derivative $\dot d_h$ in the rate.
+
+\begin{lemma}\label{lem:oddlocal}
+The tails in \eqref{eq:d} satisfy the hypotheses of
+Lemma~\ref{lem:flux}. For $M=\lceil 100\log H\rceil$ we have
+$d_h=0$ when $h\ge M$, and, putting $h'=\min(h,M)$,
+\begin{equation}\label{eq:rec}
+ \frac{h'\ell-pd_h+2d_{h+1}-\dot d_{h+1}}{p-1}
+ \ \ge\ \frac{2\ell}{(p-1)(p-2)}-
+                  O\left(\frac{\ell}{p^2H^3}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $h\ge1$,
+\[
+ \frac{a_h}{h\delta_p}
+  =\frac{(p-2)p^{h-2}}{2^h h(H+1+h)^3}
+  \ \ge\ \frac{(3/2)^h}{9h(H+1+h)^3}.
+\]
+The last expression exceeds $1$ for $h\ge M$ and large $H$.
+It follows that $0\le d_h\le M\delta_p=O(\log H)$ and
+$0\le\dot d_h\le3h\delta_p/(H+1+h)$ on the active range.
+The tails therefore decrease strictly with $h$. For $h\ge1$,
+\[
+ -T'_{p,h}=r^h\{h\ell(1-td_h)+d_h-\dot d_h\}\ge0.
+\]
+They are locally absolutely continuous and $d_0=0$.
+
+At $h=0$, $d_1=\delta_p-a_1>0$, so the loss in \eqref{eq:rec}
+is $(2a_1+\dot d_1)/(p-1)\ll\ell/(p^2 H^3)$.
+For $h\ge1$ with $d_h>0$ substitute $d_h=h\delta_p-a_h$
+and $d_{h+1}\ge(h+1)\delta_p-a_{h+1}$. The linear terms give the
+claimed main term, and the remaining numerator is at least
+\[
+ p a_h-2a_{h+1}-\frac{3a_{h+1}}{H+2+h}\ \ge\ 0,
+\]
+by $p a_h/(2a_{h+1})=(1+1/(H+1+h))^3$.
+If $h\ge1$ and $d_h=0$ then $d_{h+1}=0$ as well. Indeed the ratio
+$a_{h+1}/a_h=(p/2)(1-1/(H+2+h))^3$ exceeds $(h+1)/h$ for
+$p\ge5$ or $h\ge3$ once $H$ is large. For $p=3$ both $d_1$ and
+$d_2$ are positive. Whenever $h\ge1$ and $d_h=0$ we therefore have $h'\ell\ge2\delta_p$.
+\end{proof}
+\subsection*{Uniform estimates for the product}
+For the rest of the upper bound let $L=\log n$ and assume
+\begin{equation}\label{eq:range}
+ 0<t\le\delta,\qquad L\le t^{-2}.
+\end{equation}
+For each odd prime write $h=h_p=v_p(n)$, put $h'=\min(h,M)$ as
+above and define
+\begin{equation}\label{eq:AB}
+ A_p=\frac{p d_h-d_{h+1}}{p-1},\qquad
+ V_p=\frac{h'\ell+d_{h+1}-\dot d_{h+1}}{p-1},\qquad
+ A_o=\sum_{p>2}A_p,\quad V_o=\sum_{p>2}V_p.
+\end{equation}
+Thus $V_o-A_o\ge2S_o-O(H^{-3})$ by \eqref{eq:rec}. Set
+\[
+ c_p=\frac{q_{p,h}}{(1-r)r^h}=1-t\alpha_p,\quad
+ \alpha_p=\frac{d_h-rd_{h+1}}{1-r},\qquad
+ \cC=\prod_{p>2}c_p,\quad
+ \cL=\sum_{p>2}\frac{u_{p,h}}{q_{p,h}}.
+\]
+All products and sums here and in \eqref{eq:flux} converge at $t>0$.
+For example, all but finitely many primes have $h=0$, in which case
+$1-q_{p,0}\le p^{-1-t}$ and $u_{p,0}\ll p^{-1-t}\log p$.
+
+\begin{lemma}\label{lem:oddprod}
+Uniformly in \eqref{eq:range},
+\begin{align}
+ \sum_{p>2}(|A_p|+|V_p|)&\ll H\log H,\label{eq:size}\\
+ \cC&=1-t A_o+O(t^2 H^5),\label{eq:prod}\\
+ \cL&\ge W'/W+V_o-O(t H^5).\label{eq:rate}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $j=1,2$ we use the bound
+\begin{equation}\label{eq:mertens}
+ \sum_{\substack{p\mid n\\p>2}} \frac{(\log p)^j}{p}\ll 1+H^j.
+\end{equation}
+Indeed $\sum_{p\le X}(\log p)/p\ll\log X$ follows from
+$-\zeta'/\zeta(1+1/\log X)\ll\log X$ for $X\ge3$.
+Take $X=\max(3,L)$. In the range $p>X$ use
+$\sum_{p\mid n}\log p\le L$ and the decreasing function
+$(\log u)^{j-1}/u$ for $u\ge3$.
+
+For $h=0$ we have $|\alpha_p|+|A_p|+|V_p|\ll\ell/p^2$.
+For $h\ge1$ the corresponding bound is $O(M\ell/p)$.
+This proves \eqref{eq:size} and the same estimate for
+$\sum|\alpha_p|$. Since $|r-1/p|\le t\ell/p$,
+\[
+ |\alpha_p-A_p|\ll t\ell (d_h+d_{h+1})/p
+                 \ll tM\ell^2/p^2.
+\]
+Expanding the absolutely convergent product now gives \eqref{eq:prod}.
+
+For each prime the excess of the rate over its value in the
+unmodified geometric law at $h=0$ is
+\[
+ \frac{u_{p,h}}{q_{p,h}}-\frac{r\ell}{1-r}
+ =\frac{r}{(1-r)c_p}
+ \left\{h\ell+d_{h+1}-\dot d_{h+1}
+             -t\ell((h+1)d_{h+1}-\alpha_p)\right\}.
+\]
+Replacing $h$ in the first term by $h'$ decreases this expression,
+and $h$ may also be replaced by $h'$ in $(h+1)d_{h+1}$.
+The resulting expression differs from $V_p$ by at most
+\[
+ O\left(t M^2\ell^2\left(\frac{{\bf1}_{h\ge1}}p+
+                                    \frac1{p^2}\right)\right).
+\]
+Indeed $c_p^{-1}=1+O(t|\alpha_p|)$ and
+$r/(1-r)=1/(p-1)+O(t\ell/p)$, and all terms involving
+$d_{h+1},\dot d_{h+1}$ are $O(M\ell/p)$ before multiplication by
+$h'+1$ or $\ell$. Sum using \eqref{eq:mertens} and
+$\sum_{p>2}r\ell/(1-r)=W'/W$ to obtain \eqref{eq:rate}.
+\end{proof}
+
+\subsection{The endpoint upper bound}\label{sec:endpoint}
+Put $\beta_*=\beta_0+2S_o$, so that $C_*=\beta_*-2b(1-\gamma)$.
+For $n$ and $t$ in \eqref{eq:range} we claim that
+\begin{equation}\label{eq:local}
+ n J_t(n)\ge \exp(-Lt)
+ \bigl[1+t\{2b(H-\log H)+\beta_*-O(H^{-2})\}\bigr].
+\end{equation}
+By \eqref{eq:flux}, $q_{2,e}=2^{-e-1}C_e$ and
+$u_{2,e}=-2^{-e-1}B'_{e+1}$. Hence
+\begin{equation}\label{eq:factor}
+ n\exp(Lt)J_t(n)
+ =\cC\exp(x)\bigl\{D_e+W C_e(\cL-W'/W)\bigr\}.
+\end{equation}
+Let $\rho(x)=\min\{1,x(1+|\log x|)\}$ and $\rho(0)=0$.
+By \eqref{eq:Cup}--\eqref{eq:Clo} and Lemma~\ref{lem:oddprod},
+\[
+ \exp(x) W C_e(\cL-W'/W)
+ \ge t\{V_o-O(\rho(x)H\log H)-O(tH^5)\}.
+\]
+Here $e\le L/b$ ensures the range of Lemma~\ref{lem:two}.
+Inserting \eqref{eq:D} and \eqref{eq:prod} into \eqref{eq:factor}
+gives a lower bound of
+\[
+ 1+t\left\{2b(H-\log H)+\beta_0+V_o-A_o+R(x,H)
+                  -O(\rho(x)H\log H)-O(H^{-2})\right\}.
+\]
+Products of errors are harmless since $tH^j=o(H^{-2})$
+for every fixed $j$. When $x<H^{-4}$, $\rho(x)H\log H=O(H^{-2})$.
+When $x\ge H^{-4}$, we have
+$\rho(x)H\log H\ll\min(x,1)H(\log H)^2=o(R(x,H))$ uniformly.
+The lower bound for $V_o-A_o$ after \eqref{eq:AB} proves
+\eqref{eq:local}.
+
+We record explicitly the passage from the parameter $t$ to logarithms.
+For fixed $\beta$ write
+\[
+ U_\beta(L)=\int_0^\delta \exp(-Lt)
+   \bigl[1+t\{2b(H-\log H)+\beta\}\bigr]\dd.
+\]
+For $Y=\log L\to\infty$,
+\begin{equation}\label{eq:laplace}
+ U_\beta(L)=\frac1L+\frac1{L^2}
+ \left[2b(Y-\log Y)+\beta-2b(1-\gamma)
+              +\frac{2b(1-\gamma)}Y+O(Y^{-2})\right].
+\end{equation}
+Indeed, on substituting $u=Lt$ one has $H=Y-\log u$.
+For $L^{-1/2}\le u\le L^{1/2}$ expand
+$\log H=\log Y-(\log u)/Y+O((\log u)^2/Y^2)$.
+The discarded tails in the integral against $u\exp(-u)\,du$
+contribute $O(Y^{-2})$, by exponential decay at infinity and
+$\int_0^{L^{-1/2}}u(Y+|\log u|)\,du\ll Y/L$ at zero.
+Now use $\Gamma'(2)=1-\gamma$.
+
+For $L$ large we may integrate \eqref{eq:local} over
+$0<t\le L^{-1/2}$. The discarded tail in $U_{\beta_*}(L)$ is
+exponentially small in $\sqrt L$. In the retained range $H\ge Y/2$,
+so the integrated error is $O(1/(L^2Y^2))$. Consequently
+\[
+ n\int_0^\delta J_t(n)\dd
+ \ \ge\ n \omega_{C_*}(n)+
+          \frac{2b(1-\gamma)+O(1/Y)}{L^2Y}.
+\]
+The last term is strictly positive for sufficiently large $n$.
+Lemma~\ref{lem:flux} proves the first assertion of
+Theorem~\ref{thm:main}.
+
+\section{Sharpness from the layers}\label{sec:sharp}
+We prove the obstruction on the scale of the full additive constant.
+This requires more precision than the leading asymptotic of the
+ordinary Erd\H{o}s sum on $\cL_k$. We use an Abel limit, which avoids
+the need to extract a separate asymptotic for each $k$.
+
+Let $s_k(\beta)=\sum_{\Om(n)=k} U_\beta(\log n)/n$ for $k\ge0$.
+Take $\delta$ small enough that the integrand defining $U_\beta$
+is positive. Put
+\[
+ P(z,t)=t^z\prod_{p>2}(1-zp^{-1-t})^{-1},\qquad
+ P(z)=P(z,0),\qquad \Xi(z)=\partial_t\log P(z,0).
+\]
+The values at $0$ are defined by continuation. For $z$ in compact
+subsets of $|z|<3$ and real $t\downarrow0$,
+\[
+ P(z,t)=P(z)\{1+\Xi(z)t+O(t^2)\},\quad
+ P(1)=\tfrac12,\quad \Xi(2)=2\kappa-2S_o .
+\]
+To see this, factor off $(t Z(t))^z$. The remaining product has
+factors $(1-p^{-1-t})^z/(1-zp^{-1-t})$. Its logarithm and its first
+two $t$ derivatives converge normally by comparison with
+$\sum_{p>2}(\log p)^2/p^2$, and logarithmic differentiation gives
+$\Xi(z)=z\kappa+\sum_{p>2}z(\log p)(1/(p-1)-1/(p-z))$.
+
+\begin{lemma}\label{lem:abel}
+The series $D_\beta(z)=\sum_{k\ge0}(s_k(\beta)-1)z^k$ converges
+for $|z|<2$, and
+\[
+ \lim_{z\uparrow2}(2-z)^2D_\beta(z)=2P(2)(\beta-\beta_*).
+\]
+\end{lemma}
+\begin{proof}
+For $|z|<1$, the Euler product and absolute convergence give, with
+$T(t)=2b(H-\log H)+\beta$ and $d=1-z/2$,
+\begin{align}
+ D_\beta(z)
+ &=\int_0^\delta t^{-z}
+   \left(\frac{P(z,t)(1+tT(t))}{1-(z/2)\exp(-bt)}
+                         -\frac{P(z)}d\right)\dd
+       +\frac{P(z)\delta^{1-z}/d-1}{1-z}.\label{eq:cont}
+\end{align}
+The integral converges locally uniformly in $|z|<2$ since the
+difference in parentheses is $O(t(1+H))$ on compact subsets.
+The singularity at $z=1$ is removable. This proves the convergence
+claim by the Taylor expansion at zero.
+
+Now take $\lambda=2-z\downarrow0$ real, so $d=\lambda/2$, and put
+$q=b(1-d)$. The last term in \eqref{eq:cont} is $O(1/d)$.
+Replace the denominator inside the integral by $d+qt$ and the
+numerator by $P(z)(1+t(T(t)+\Xi(z)))$. In the term linear in $t$,
+replace the denominator further by $d$. The three errors are bounded,
+up to constant factors, by
+\[
+ \int_0^\delta\frac{t^\lambda}{(d+t)^2}\dd,\quad
+ \int_0^\delta\frac{t^\lambda(1+H)}{d+t}\dd,\quad
+ \frac1d\int_0^\delta\frac{t^\lambda(1+H)}{d+t}\dd.
+\]
+Splitting at $d$ bounds these by $O(1/d)$, $O(\log^2(1/d))$
+and $O(d^{-1}\log^2(1/d))$, respectively. All are $o(\lambda^{-2})$.
+As $P(2)>0$ we obtain
+\begin{align*}
+ \frac{D_\beta(z)}{P(z)}
+   &=-\frac{q}{d^2}\int_0^\delta
+               \frac{t^{-1+\lambda}}{1+qt/d}\dd
+     +\frac1d\int_0^\delta t^{-1+\lambda}(T(t)+\Xi(z))\dd
+     +o(\lambda^{-2}).
+\end{align*}
+In the first integral extend the range to infinity at cost $O(d)$.
+The beta integral gives
+\[
+ (d/q)^\lambda\frac{\pi}{\sin(\pi\lambda)}
+       =\lambda^{-1}+\log(\lambda/(2b))+o(1).
+\]
+In the second integral change variables to $H=\log(1/t)$.
+Extending the new range down to zero costs $O(1)$, giving
+\[
+ \frac{2b}{\lambda^2}+
+ \frac{2b(\gamma+\log\lambda)+\beta+\Xi(2)}{\lambda}+O(1)
+\]
+by $\Gamma'(1)=-\gamma$. The terms in $\lambda^{-3}$ and
+$\lambda^{-2}\log\lambda$ cancel. The coefficient of $\lambda^{-2}$
+in $D_\beta(z)/P(z)$ equals
+\[
+ 2b+4b(\log(2b)+\gamma)+2\beta+2\Xi(2)=2(\beta-\beta_*).
+\]
+This proves the lemma.
+\end{proof}
+
+If $C>C_*$ choose $\beta_*<\beta<C+2b(1-\gamma)$.
+By Lemma~\ref{lem:abel}, $D_\beta(z)$ is unbounded above as
+$z\uparrow2$. Thus $s_k(\beta)>1$ for infinitely many $k$, since
+otherwise a fixed polynomial would bound the series from above on
+$(0,2)$. By \eqref{eq:laplace}, $\omega_C(n)>U_\beta(\log n)/n$
+for all sufficiently large $n$. Since $n\ge2^k$ on $\cL_k$,
+this proves the second assertion of Theorem~\ref{thm:main}.
+In particular, each failure can also be witnessed by a finite
+primitive set, by taking a sufficiently long partial sum.
+
+\subsection{Asymptotics on individual layers}\label{sec:layers}
+
+The Abel argument proves sharpness without estimating any single
+layer. Continuing the same generating function slightly past its
+circle of convergence gives more precise information. In particular,
+every sufficiently high layer violates the inequality when $C>C_*$.
+
+\begin{theorem}\label{thm:layers}
+Put $P_o=P(2)$, with the notation of Section~\ref{sec:sharp}.
+This equals the constant $G(2,0)$ for $m=3$ in Theorem~\ref{endpointthm},
+since $G(z,t)=e^{-ht}P(z,t)$ in that case.
+For each fixed real $C$, as $k\to\infty$,
+\begin{equation}\label{eq:weightedlayer}
+ \frac{2^k}{P_o}\left(\sum_{n\in\cL_k}\omega_C(n)-1\right)
+ =\frac{C-C_*}{2}k-2b(\log k)^2+O(\log k\log\log k).
+\end{equation}
+For the ordinary sum,
+\begin{equation}\label{eq:plainlayer}
+ \frac{2^k}{P_o}(F_0(\cL_k)-1)
+ =-\tfrac b4 k^2+b k\log k+c k-b(\log k)^2+O(\log k),
+\end{equation}
+where
+\[
+ c=b\left(\log b+\gamma-\tfrac54+\frac{P'(2)}{P_o}\right)
+       +\frac{\Xi(2)}2 .
+\]
+\end{theorem}
+The first term of \eqref{eq:plainlayer} was obtained by
+Gorodetsky, Lichtman and Wong \cite[Theorem~2]{GLW}.
+Kucheriaviy \cite[Theorem~2]{K} obtained the $k\log k$ term
+with remainder $O(k\sqrt{\log k})$ in this normalization.
+At zero shift, the expansion of Martinevski \cite[Theorem~6.1]{ma}
+also yields \eqref{eq:plainlayer}, with further terms. For a separate
+study of monotonicity in $k$, see Padhi \cite{Padhi}.
+
+\begin{proof}
+We give the details of the singularity analysis, using the contour
+method of Flajolet and Odlyzko \cite{FO}. Use a parameter
+$\tau\in\{0,1\}$ and denote by $D^{(\tau)}$ the function in
+\eqref{eq:cont} with $T(t)$ replaced by $\tau T(t)$, where
+$T(t)=2b(H-\log H)+\beta$. For $\tau=1$ this is $D_\beta$.
+Write $\lambda=2-z$, $d=\lambda/2$, $q=b(1-d)$ as before,
+and let $R=\log(1/|\lambda|)$. Use principal logarithms.
+
+Fix a sector $|\arg\lambda|\le3\pi/4$ near zero. We claim
+\begin{align}
+ \frac{D^{(\tau)}(z)}{P(z)}
+ ={}&-\frac{4b(1-\tau)}{\lambda^3}
+ +\frac{K_\tau-4b(1-\tau)\log\lambda}{\lambda^2}
+ -\frac{2b(1+\tau)\log^2\lambda}{\lambda}
+ +O\left(\frac{R(1+\tau\log R)}{|\lambda|}\right),\label{eq:sector}\\
+ K_\tau={}&2b+4b\log(2b)+4\tau b\gamma+2\Xi(2)+2\tau\beta .
+ \nonumber
+\end{align}
+Both denominators $1-(z/2)\exp(-bt)$ and $d+qt$ have
+modulus comparable to $|d|+t$ in this sector. This follows by writing
+them as $(1-\exp(-bt))+d\exp(-bt)$ and $bt+d(1-bt)$.
+The first two replacements in the proof of Lemma~\ref{lem:abel}
+give errors holomorphic in the punctured sector and bounded by
+$O(1/|d|)$ and $O(R^2)$, respectively. Indeed, the error integrals
+now have $t^{\Re\lambda}$ in the numerators, and converge locally
+uniformly since $\Re\lambda>-1$. On $(0,|d|)$ scale by $|d|$ and
+use $|d|^{\Re\lambda}=O(1)$. On $[|d|,\delta]$ the factor
+$t^{\Re\lambda}$ is bounded.
+
+Retain the third error as a separate term. Up to $O(1/|d|)$,
+the quotient on the left in \eqref{eq:sector} equals
+\begin{align}
+ &-\frac{q}{d^2}(d/q)^\lambda\frac{\pi}{\sin\pi\lambda}
+ +\frac1d\left\{\frac{2\tau b}{\lambda^2}
+ +\frac{2\tau b(\gamma+\log\lambda)+\tau\beta+\Xi(2)}{\lambda}\right\}
+ +J_\tau,\label{eq:retain}\\
+ &\hspace{12mm}
+ J_\tau=-\frac qd\int_0^\delta
+                \frac{t^\lambda(\tau T(t)+\Xi(z))}{d+qt}\dd .
+ \nonumber
+\end{align}
+These expressions furnish continuation from the overlap
+$\Re\lambda>0$. For the first integral in Lemma~\ref{lem:abel},
+the beta evaluation holds initially for positive real $\lambda$ and
+then by continuation. The integral from $\delta$ to infinity is
+holomorphic for small $|\lambda|$ and $O(|d|)$ before the prefactor
+$q/d^2$. For the second integral, the finite interval removed in the
+$H$ variable contributes an entire function of $\lambda$ locally,
+and $\Xi(z)-\Xi(2)=O(\lambda)$. These observations justify
+\eqref{eq:retain} throughout the sector. Away from $2$ on $|z|=2$,
+\eqref{eq:cont} itself gives holomorphic continuation across the circle,
+since $\Re z<2$ there.
+
+In $J_\tau$ the part $t<|d|$ is $O(R/|d|)$.
+On $[|d|,\delta]$ we may replace $q/(d+qt)$ by $1/t$ and
+$t^\lambda$ by $1$, since the errors before integration are
+$O(|d|/t^2)$ and $O(|\lambda|H)$ in these factors, respectively.
+After integration and the prefactor $1/d$ these cost
+$O(R/|d|+R^3)$. Thus
+\[
+ J_\tau=-\frac1d\int_{|d|}^\delta(\tau T(t)+\Xi(z))\frac{dt}{t}
+       +O(R/|d|)
+ =-\frac{2\tau b\log^2\lambda}{\lambda}
+       +O\left(\frac{R(1+\tau\log R)}{|\lambda|}\right).
+\]
+Here $\log^2\lambda=R^2+O(R)$ in the sector.
+In the first term of \eqref{eq:retain} we use
+\[
+ (d/q)^\lambda\frac{\pi}{\sin\pi\lambda}
+ =\lambda^{-1}+\log(\lambda/(2b))
+                      +\tfrac12\lambda\log^2\lambda+O(|\lambda|R).
+\]
+Expansion of \eqref{eq:retain} proves \eqref{eq:sector}.
+
+We explain the coefficient bounds. For a function with the above
+continuation and size $O(R(1+\tau\log R)/|\lambda|)$ near $2$,
+its $k$th Taylor coefficient at zero is
+$O(2^{-k}\log k(1+\tau\log\log k))$. In Cauchy's formula deform
+the contour to follow a circle of radius slightly larger than $2$
+except near $2$, where it follows the rays
+$\arg\lambda=\pm 3\pi/4$ down to $|\lambda|=1/k$ and the arc
+between them through positive real $\lambda$. The outer circle costs
+exponentially less. On the rays $|z|^{-k-1}\ll2^{-k}\exp(-c_0 k|\lambda|)$
+for an absolute $c_0>0$, and the integral of
+$\exp(-c_0 k r)/r$ from $1/k$ to infinity is bounded.
+The small arc has length $O(1/k)$ and $|z|^{-k-1}\ll2^{-k}$ there.
+The estimates above hold in slightly larger sectors as well, so the
+contour lies in the domain of continuation.
+
+Multiply \eqref{eq:sector} by
+$P(z)=P_o-\lambda P'(2)+O(\lambda^2)$ and extract coefficients.
+In addition to the binomial series, one uses
+\begin{align*}
+ 2^k[z^k]\frac{\log\lambda}{\lambda^2}
+   &=\tfrac{k+1}4\bigl(\log 2+1-H_{k+1}\bigr),\\
+ 2^k[z^k]\frac{\log^2\lambda}{\lambda}
+   &=\tfrac12\left((\log2-H_k)^2-\sum_{j=1}^k j^{-2}\right),
+\end{align*}
+where $H_k=\sum_{j=1}^k j^{-1}$. Both identities follow by
+differentiating the series for $(2-z)^{-a}$ in $a$.
+For $\tau=0$ these formulas give \eqref{eq:plainlayer} for the
+integral cut off at $\delta$. Restoring $\int_\delta^\infty$
+changes the layer sum by at most
+\[
+ \sum_{\Om(n)=k}\frac{n^{-1-\delta}}{\log n}
+ \le\frac{2^{-k(1+\delta/2)}}{k b}
+          \prod_p\left(1-2^{1+\delta/2}p^{-1-\delta}\right)^{-1}
+ \qquad(k\ge1).
+\]
+For $\tau=1$, $K_1=2(\beta-\beta_*)$. We obtain
+\eqref{eq:weightedlayer} for $s_k(\beta)$ with
+$\beta=C+2b(1-\gamma)$.
+
+It remains to check the passage from $s_k(\beta)$ to the stated
+weights at the finer scale of \eqref{eq:weightedlayer}.
+By \eqref{eq:laplace} the error per integer, multiplied by $n$, is
+$O(1/(L^2\log L))$ for large $L$. This is bounded by a constant
+times $V(L)=\int_0^\delta \exp(-Lt)t/H\dd$, by restricting to
+$[1/L,2/L]$. The generating function for
+$\sum_{\Om(n)=k}V(\log n)/n$ is
+\[
+ \int_0^\delta
+ \frac{t^{-1+\lambda}P(z,t)}{H(1-(z/2)\exp(-bt))}\dd .
+\]
+Subtracting $P(z)/d$ from
+$P(z,t)/(1-(z/2)\exp(-bt))$ leaves an integral holomorphic in the
+same punctured sector, bounded there by
+$O(|d|^{-1}\int_0^\delta t^{\Re\lambda}/(|d|+t)\dd)=O(R/|d|)$.
+The term removed is $(P(z)/d)\int_{\log(1/\delta)}^\infty
+\exp(-\lambda H)\,dH/H$.
+The last integral equals $-\log\lambda$ plus a holomorphic function
+near zero, as is seen by differentiating it. The same contour estimate
+with $\tau=0$ therefore bounds the coefficients by
+$O(2^{-k}\log k)$. This proves \eqref{eq:weightedlayer}.
+\end{proof}
+
+\section{A strict threshold for the next term}\label{sec:next}
+
+The deficit in \eqref{eq:weightedlayer} at $C=C_*$ suggests a further
+scale of perturbations. The critical coefficient on this scale is excluded.
+
+\begin{theorem}\label{thm:next}
+For $D\in\mathbb R$, let
+\[
+ \omega^{[D]}(n)=\omega_{C_*}(n)+\frac{D\log Y}{n L^2 Y},\qquad
+ L=\log n,\quad Y=\log L.
+\]
+There exists an $X$ such that $\sum_{n\in A} \omega^{[D]}(n)<1$ for
+every primitive $A\subset[X,\infty)$ if and only if $D<4b$.
+\end{theorem}
+
+\begin{proof}
+For the upper bound choose $0<\alpha<2$ such that $D<2b\alpha$.
+Use the same tails as in Sections~\ref{sec:two}--\ref{sec:endpoint},
+with $G$ in \eqref{eq:B} replaced by the positive part of
+\[
+  G_\alpha(e,H)=G(e,H)-\alpha\bigl(g(H+e/2)-g(H)\bigr),
+     \qquad g(u)=\log^2 u .
+\]
+We check the tails for all $e$. By concavity of $g$ for large arguments,
+$\partial_H G_\alpha\ge G_H$.
+The proof of monotonicity in $t$ in Lemma~\ref{lem:two} applies where
+$G_\alpha>0$ and is immediate where $G_\alpha<0$. The positive part
+is locally absolutely continuous. To check the order in $e$, set
+$U=H+e/2$, $a=\log U$, $a_0=\log H$. Then
+\[
+  G_\alpha(e,H)=e\log(1+2H/e)
+               +(a-a_0)\bigl(2H-\alpha(a+a_0)\bigr).
+\]
+If $\alpha(a+a_0)\le2H$, then
+\[
+ G_\alpha-e\,\partial_e G_\alpha
+   =(a-a_0)(2H-\alpha(a+a_0))+\alpha e\,a/U\ge0 .
+\]
+Otherwise $e$ is exponentially large in $H$ and
+$\alpha a>2H-\alpha a_0$. Hence
+$\partial_e G_\alpha=\log(1+2H/e)-\alpha a/U<0$.
+Thus $(G_\alpha)_+/e$ is nonincreasing for $e>0$.
+This proves $2(G_\alpha(e,H))_+\ge(G_\alpha(e+1,H))_+$ for $e\ge1$,
+which suffices for $C_e>0$.
+
+Fix $\sigma=(1+\min(2,2/\alpha))/2$ and restrict the range in
+\eqref{eq:range} to $L\le t^{-\sigma}$. For $e\le L/b+1$ we have
+$a\le\sigma H+O(1)$, so $2H-\alpha(a+a_0)\gg_\alpha H$
+for large $H$. The positive part does nothing
+in this range. If $x=bet\ge H^{-4}$, then also
+$a-a_0\ge H-O(\log H)$ and consequently
+$G_\alpha(e+1,H)\gg_\alpha H^2$. By concavity of $g$,
+\[
+ \partial_H G_\alpha(e+1,H)-2\Delta_e G_\alpha(e,H)
+ \ge G_H(e+1,H)-2\Delta_e G(e,H)+\alpha g'(H),
+\]
+where $\Delta_e$ is the forward difference. Indeed
+$2(g(U+1/2)-g(U))\ge g'(U+1/2)$.
+As $g'(H)=2\log H/H$, the proof of Lemma~\ref{lem:two}
+gives \eqref{eq:D} with an additional $2b\alpha\log H/H$
+inside the braces and with $R(x,H)$ multiplied by a positive constant
+depending only on $\alpha$. The factor $\exp(-bt)$ introduces only
+an $O(t)$ error in the new term. The odd-prime estimates are unchanged.
+The proof of \eqref{eq:local} therefore gives the same additional
+term. Integrate over $0<t\le L^{-1/\sigma}$.
+The removed tail is exponentially small in $L^{1-1/\sigma}$.
+The extra integral is
+\[
+ \frac{2b\alpha}{L^2}\left(\frac{\log Y}{Y}
+                +O\left(\frac{\log Y}{Y^2}\right)\right)
+\]
+by $u=Lt$ as in \eqref{eq:laplace}. To justify the Taylor expansion
+restrict to $|\log u|\le cY$ with $0<c<1-1/\sigma$, losing an
+exponentially small quantity in $Y$ against $u\exp(-u)\,du$.
+Since $2b\alpha>D$, Lemma~\ref{lem:flux} proves the upper bound.
+
+For the converse it suffices to treat $D=4b$. Modify $U_{\beta_*}$
+by adding
+\[
+ \int_0^\delta \exp(-Lt)t\,\frac{4b\log H-K}{H}\dd
+\]
+for a fixed $K>2b(1-\gamma)$. Call the resulting function $\widetilde U$.
+The previous expansion and \eqref{eq:laplace} give
+$\widetilde U(\log n)/n<\omega^{[4b]}(n)$ for all sufficiently large $n$.
+
+Take $\lambda=2-z\downarrow0$ real and $R=\log(1/\lambda)$.
+Retain one more term in $J_1$ from \eqref{eq:retain}.
+Integrating $-2b\log H$ as well as $2bH$ over
+$d\le t\le\delta$ with measure $dt/t$ gives
+\[
+ J_1=-\frac{2bR^2}{\lambda}
+       +\frac{4bR\log R}{\lambda}+O(R/\lambda).
+\]
+The other terms in \eqref{eq:retain} already have errors of size
+$O(R/\lambda)$ after keeping the $\lambda^{-1}\log^2\lambda$ term.
+Thus
+\[
+ D_{\beta_*}(z)=\frac{P_o}{\lambda}
+           \bigl(-4bR^2+4bR\log R+O(R)\bigr).
+\]
+For the added integral in $\widetilde U$, the same subtraction as for
+$V$ at the end of Section~\ref{sec:layers} costs $O(R/\lambda)$ since
+$(4b\log H-K)/H$ is bounded. The resulting contribution is
+\[
+ \frac{P(z)}d\int_{\log(1/\delta)}^\infty
+       \exp(-\lambda H)\frac{4b\log H-K}{H}\,dH
+ =\frac{P_o}{\lambda}\bigl(4bR^2+O(R)\bigr).
+\]
+Indeed one may replace the exponential by $\mathbf1_{H\le1/\lambda}$
+at cost $O(R)$ in the integral, using $1-\exp(-v)\le v$ below
+the cutoff and exponential decay above. The modified generating
+function therefore tends to positive infinity. As in
+Section~\ref{sec:sharp}, infinitely many layers violate the proposed
+bound.
+\end{proof}
+
+\appendix
+\section{An elementary estimate for the odd zeta factor}\label{zsec}
+
+\begin{proof}[Proof of Lemma~\ref{zlemma}]
+The function $u^{-1-t}$ is convex. The midpoint bound on intervals
+of length two centered at $5,7,\ldots$ gives an upper bound on the tail
+of $Z$. The trapezoid bound on intervals of length two starting at
+$5,7,\ldots$ gives a lower bound. Using
+$1.09<\log3<1.10$, $\log4>1.38$ and $\log5<1.61$ yields
+\[
+ Z_-(t):=1+\frac{x^{1.10}}3+
+           \left(\frac1{2t}+\frac1{10}\right)x^{1.61}
+ \le Z(t)\le
+ 1+\frac{x^{1.09}}3+\frac{x^{1.38}}{2t}=:Z_+(t).
+\]
+We include a coefficient test for the remaining two elementary
+inequalities. Expand each of
+\[
+ 2t e^{6t}(1-V(x)Z_+(t)),\qquad
+ 2t e^{6t}(U(x)Z_-(t)-1)
+\]
+as $\sum_u(A_u+B_ut)e^{ut}$, collecting equal exponents and
+discarding zero terms. All bases $u$ are positive. Write $v$ for the
+largest. The constant and linear coefficients vanish. For $j\ge2$ let
+\[
+ c_j=\sum_u (A_u u^j+j B_u u^{j-1}).
+\]
+The following rational bounds record the small computations. In the
+last column $z^-=\min(z,0)$.
+\[
+\begin{array}{ccccc}
+\toprule
+ & v & B_v &\displaystyle\min_{2\le j\le15}
+   \frac{c_j}{j5^{j-1}} &
+ \displaystyle B_v+\sum_{u<v}
+ \left(\frac{A_u^-u}{16}+B_u^-\right)(u/v)^{15}\\
+\midrule
+ V&5&3/5&>0.005&>0.003\\
+ U&49/10&2/3&>0.002&>0.52\\
+\bottomrule
+\end{array}
+\]
+For clarity, in the first row start with $2t e^{6t}$. For each
+coefficient $v_i=[x^i]V$ subtract
+\[
+ v_i e^{(6-i)t}\left(2t+\tfrac23 t e^{-1.09t}+e^{-1.38t}\right).
+\]
+For the second row reverse the signs, use $[x^i]U$, replace $1.09$
+by $1.10$ and replace the last exponential by
+$(1+t/5)e^{-1.61t}$. This gives the entries by direct substitution.
+In both rows $A_v=0$. For $j\ge16$ the last column bounds
+$c_j/(jv^{j-1})$ from below. Thus every coefficient from degree two on
+is positive. The two inequalities follow since $U,V\ge0$ on $[0,1]$.
+\end{proof}
+
+\section{Rational estimates and location of the crossing}\label{rsec}
+
+\begin{proof}[Proof of Lemma~\ref{rlemma}]
+Termwise integration gives
+\begin{align*}
+ B(s)&=\frac1s-\frac{3}{10(s+1)}-\frac{7}{10(s+2)}
+             +\frac{3}{10(s+3)}-\frac{3}{10(s+4)},\\
+ C(s)&=\frac1s-\frac{3}{2(s+2)}+\frac1{s+3}-\frac1{2(s+4)} .
+\end{align*}
+After multiplication by $s-0.31r+a$, the left side of \eqref{even}
+is concave in $r$. It suffices to test $1,s$.
+For \eqref{odd} on $j\le s\le j+2$, $j=2,4,6,8$, use
+$e^{-s/2}>1/d$ with $d=8,21,55,149$, respectively.
+For $s\ge10$ drop the second term.
+
+Here is the full polynomial check. Put $D_i(s)=\prod_{j=1}^i(s+j)$,
+$D=D_5(s)$, $D'=D_5(3s/2)$ and $E=D_6(s)$.
+For each row multiply the displayed expression by the indicated
+factor and substitute $s=s_0+y$. The resulting polynomial has
+positive coefficients. The last two columns give the degree and
+the smallest coefficient, obtained by expansion.
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{lcccc}
+\toprule
+ \text{Expression}&\text{Factor}&s_0&\deg&\min\\
+\midrule
+ (s-0.31+a)(A(s)+B(s+1)/2)-1&D&2&4&87/100\\
+ (0.69s+a)(A(s)+sB(s+1)/2)-1&D&2&5&19/50\\
+ (s+a)s(B(s)-B(s+2)/4)-1&E&1&6&1/2\\
+ 1-(s+0.90)G(s)&E&1&5&1/20\\
+ (s+a)(A(s)+2A(3s/2)/(3d))-1&DD'&j&10&27/(8d)\\
+ (s+a)A(s)-1&D&10&4&9/50\\
+\bottomrule
+\end{array}
+\]
+The penultimate row represents the four pairs $(j,d)$ above.
+For example, the last row uses
+\[
+ D A(s)=s^4+\tfrac{72}5s^3+\tfrac{737}{10}s^2+
+                   \tfrac{1611}{10}s+120.
+\]
+All factors cleared are positive.
+\end{proof}
+
+\begin{lemma}\label{bracket2}
+Equation \eqref{cross} has its solution in $(0.78,0.90)$.
+\end{lemma}
+\begin{proof}
+For completeness we only need a coarse enclosure. By Rosser and
+Schoenfeld \cite[Theorem~5]{RS}, for $x\ge286$,
+\[
+ \left|\sum_{p\le x}\frac1p-\log\log x-B_1\right|
+ <\frac1{2\log^2x}
+\]
+with an absolute constant $B_1$. Put $T=\log300$.
+Partial summation gives, for $h>0$,
+\[
+ \left|\sum_{p>300}w_h(p)-\frac{\log(1+h/T)}h\right|
+ \le \frac1{2T^2(T+h)}+\int_T^\infty\frac{du}{2u^2(u+h)^2}
+ \le\frac2{3T^3}<0.004 .
+\]
+At $h=0.78$ the sum through $300$ exceeds $0.847$ and the main
+term for the tail exceeds $0.164$. At $h=0.90$ the corresponding
+upper bounds are $0.800$ and $0.163$. These inequalities follow
+by summing over the $62$ primes through $300$. For a rational check,
+reduce logarithms to $1\le z\le2$ by powers of two, put
+$u=(z-1)/(z+1)$, and use
+\[
+ 0\le\log z-2\sum_{j=0}^{11}\frac{u^{2j+1}}{2j+1}
+ \le \frac{2u^{25}}{25(1-u^2)} .
+\]
+The two bounds put the prime sum on opposite sides of $1$.
+\end{proof}
+
+\section{An explicit cutoff for the ordinary sum}\label{cutoff}
+
+We show that for every primitive $A\subset[1000,\infty)$,
+\[
+ \sum_{n\in A}\frac1{n\log n}
+ \le\sum_{n\in A}\frac1{n(\log n-0.01)}<1 .
+\]
+The cutoff is sufficient. We do not assert its optimality.
+We use the entrance formula of Section~\ref{firstsec} and a
+finite certificate. We found the certificate by linear programming,
+using nonnegative polynomial coefficients as constraints.
+
+Keep the odd primes as before. For $v_2$ use tails $2^{-e}B_e(t)$,
+where $B_0=1$, $B_e=B_{10}$ for $e>10$ and, for $1\le e\le10$,
+\[
+ D B_e(t)=\sum_{j=0}^{34} s_{e,j}\binom{35}{j}
+ z^{35-j}(1-z)^j,\qquad z=\exp(-6t),\quad D=50000,\qquad
+ s_{e,j}=\sum_{i>j}w_{e,i}.
+\]
+In row $e$ the pairs $i{:}w_{e,i}$ give the nonzero entries.
+{\scriptsize
+\[
+\begin{array}{c@{\quad}l}
+\toprule
+1 & 1{:}418\quad 3{:}361\quad 4{:}1096\quad 9{:}2186\quad 13{:}1338\quad 14{:}1340\quad 22{:}6101\quad 23{:}3529\quad 33{:}33631\\
+2 & 1{:}752\quad 3{:}906\quad 4{:}1024\quad 7{:}2822\quad 14{:}4383\quad 15{:}5087\quad 28{:}19389\quad 29{:}15637\\
+3 & 1{:}1004\quad 3{:}870\quad 4{:}2119\quad 9{:}190\quad 10{:}8272\quad 24{:}12112\quad 25{:}25433\\
+4 & 1{:}1172\quad 2{:}777\quad 6{:}5230\quad 7{:}2259\quad 21{:}11982\quad 22{:}28580\\
+5 & 1{:}1426\quad 4{:}3045\quad 5{:}2785\quad 19{:}19113\quad 20{:}23631\\
+6 & 1{:}1428\quad 3{:}3877\quad 4{:}208\quad 17{:}2741\quad 18{:}41746\\
+7 & 1{:}1347\quad 2{:}3203\quad 16{:}10552\quad 17{:}34898\\
+8 & 1{:}3949\quad 15{:}6489\quad 16{:}39562\\
+9 & 1{:}4399\quad 15{:}32179\quad 16{:}13422\\
+10 & 1{:}4068\quad 2{:}926\quad 4{:}278\quad 12{:}2520\quad 15{:}42208\\
+\bottomrule
+\end{array}
+\]}
+Each row sums to $D$. The weights mix binomial probabilities
+$\Prb(\mathrm{Bin}(35,1-z)<i)$, so $B_e$ decreases continuously
+from $1$ to $0$. The table gives $s_{e+1,j}\le2s_{e,j}$ for
+$1\le e<10$, strictly at $j=0$. Thus the tails strictly decrease
+in $e$ at each $t>0$. The coupling by one uniform variable per
+prime again gives an infinite saturated chain.
+
+Let $n=2^e m$ with $m$ odd, and put $l=\log m$. As in
+\eqref{entrance}, the probability of visiting $n$, multiplied by $n$,
+is bounded below by
+\[
+ I_e(l)=\int_0^\infty \exp(-lt)V(\exp(-t))
+ \bigl[-B'_e(t)+l(B_e(t)-B_{e+1}(t)/2)\bigr]\,dt.
+\]
+Indeed the entrance through $2$ gives the derivative term.
+For the odd entrances we used $\sum_{p^j\Vert m}j\log p/(1-p^{-1-t})\ge l$.
+Both terms inside the brackets are nonnegative.
+It suffices to consider $0\le e\le10$, since $I_e=I_{10}$ thereafter.
+As $\log1000>6.90$ and $0.693<\log2<0.694$, it suffices to check
+\[
+ (l+0.693e-0.01)I_e(l)>1,\qquad
+ 1000l\ge m_e:=\max(6900-694e,0).
+\]
+
+Here are details of the integer calculation. Write
+$DB_e=\sum_{j=0}^{35}c_{e,j}z^j$, and
+$(v_0,\ldots,v_4)=(10,-3,-7,3,-3)$. Set $y=1000l$.
+For $0\le j\le35$, $0\le i\le4$ and $r=6j+i>0$ put
+\[
+ u_r=v_i(rc_{e+1,j}-2i c_{e,j}).
+\]
+Then $20D I_e(l)=\sum_r u_r/(l+r)$.
+To see this, integrate each exponential and replace $l/(l+r)$ by
+$1-r/(l+r)$. The constant parts sum to zero because $\sum_i v_i=0$.
+For $e=0$ the term $r=0$ contributes only to this cancellation,
+and for $e>0$ its coefficient vanishes.
+Put $Q(y)=\prod_r(y+1000r)$ over the $179$ indicated positive indices.
+For each $e$ the polynomial
+\[
+ \left[(y+693e-10)\sum_r u_r\,\frac{Q(y)}{y+1000r}-20D Q(y)
+ \right]_{y=m_e+x}
+\]
+has degree $178$ with all $179$ coefficients strictly positive.
+For reproducibility, start with $(f,g)=(-20D,1)$ and for each $r$
+update simultaneously, with $y=m_e+x$,
+\[
+ (f,g)\longleftarrow
+ \big((y+1000r)f+u_r(y+693e-10)g,\ (y+1000r)g\big).
+\]
+The final $f$ is the displayed polynomial. This proves the required
+strict bound on every single visit. Summation over $A$ proves the result.
+
+\medskip
+\noindent\textit{Verification.}
+The accompanying file \texttt{checks/verify.py} checks the finite inequalities
+in Appendices~\ref{zsec}--\ref{cutoff} using rational arithmetic in the Python
+standard library. The separate script \texttt{checks/check\_cutoff.py} reads the coefficients
+from the source of this paper and checks the table independently.
+
+\section{Brackets for powers and example shifts}\label{cert}
+The Python files in this appendix use only the standard library.
+They check finite inequalities. The reductions to those inequalities are
+given in the text.
+
+\paragraph{Pure ranks (\texttt{checks/ranks.py}).}
+For $B_i=\sum_{p\in\PP}p^{-is}$ the first three masses are
+$B_1$, $(B_1^2+B_2)/2$, and $(B_1^3+3B_1B_2+2B_3)/6$.
+For all primes compute $B_i$ by
+$\sum_{j\ge1}\mu(j)\log\zeta(ijs)/j$.
+After $j=14$ the error is at most $3/(15\cdot2^{14})$ by the integral test.
+For $r>1$ the sum of $n^{-r}$ from $N=32$ inclusive is between
+\[
+ N^{-r}\left(\frac{N}{r-1}+\frac12\right)\quad\text{and}\quad
+ N^{-r}\left(\frac{N}{r-1}+\frac12+\frac{r}{8N}\right)
+\]
+by the trapezoid remainder. Powers are enclosed by exact integer comparisons.
+For $1\le z\le2$ put $a=(z-1)/(z+1)$. The log series through degree 23 in $a$
+has remainder between zero and $2a^{25}/(25(1-a^2))$. Larger arguments are
+reduced by powers of two. The resulting brackets prove the signs in
+\eqref{brackets}.
+
+\paragraph{Examples (\texttt{checks/examples.py}).}
+With $v=hu$ in \eqref{lap}, the signed quantity to bound is
+\[
+ h(\ww(\cL_2)-\PiS)
+ =\int_0^\infty e^{-v}\big(P_2(s+v/h)-P_1(s+v/h)\big)\,dv .
+\]
+The script uses interval arithmetic. In the M\"obius inversion it keeps
+the terms with argument $j(s+v/h)$ for $j\le24$. It uses
+Euler--Maclaurin at $32$ with the fourth Bernoulli remainder.
+Logarithms and exponentials use correctly rounded decimal arithmetic
+widened to adjacent values. The omitted integral beyond 22 is bounded
+by $e^{-22}/(s-1)$.
+On each double step of Simpson's rule with step size $1/20$, a term
+$e^{-av}$ has relative excess $x(2+\cosh x)/(3\sinh x)-1$ for $x=a/20$.
+It lies in $[0,x^4/180]$ by comparing coefficients after multiplication
+by $3\sinh x$. The absolute error for the difference is therefore at most
+\[
+ \frac1{180\cdot20^4}\int_1^\infty
+ u^{-s}(1+\log u/h)^3\,du .
+\]
+Indeed the two ranks are disjoint, $a=1+\log n/h$, and the displayed
+integrand decreases for $sh\ge3$ as holds in all examples.
+
+\section*{Formal verification}
+\phantomsection\addcontentsline{toc}{section}{Formal verification}
+The Lean 4 proofs cover the sharp support inequality and shifted
+criterion for $k\ge2$, the obstruction below $1/k$ for all $k$, and
+the ordinary cutoff criterion for $s>1$. They also cover the whole-layer
+classification including ties, the restricted ranks, the crossings and
+the periodic asymptotic. The small-prime estimates have integer certificates
+checked by kernel reduction. At $s=1$ the formal results include the
+translated supremum and stability, the correction constants and the layer
+expansions.
+
+Theorem~\ref{family} combines these statements. The passage from the
+supremum at $s=1$ to cutoffs, the finite equality condition, the
+continuity and strict increase of $H$, the graph algorithm, the curve
+bounds and the expansion at $\tau$ are given in prose.
+The formal crossing criterion compares pure layer sums directly.
+The decimal brackets are separate numerical checks.
+The \href{https://github.com/yankaled/primitive-sets/tree/v1.0.0}{companion repository (v1.0.0)}
+contains the Lean proofs, certificates, \texttt{checks/} scripts and a guide to the formal statements.
+
+\section*{AI acknowledgment}
+\phantomsection\addcontentsline{toc}{section}{AI acknowledgment}
+This work was developed with assistance from OpenAI Codex. The system
+helped develop the mathematical arguments, draft the manuscript, write
+the Lean proofs, implement the numerical checks and review the results.
+
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\raggedright
+\bibitem{A} B. Alexeev, K. Barreto, Y. Li, J. D. Lichtman, L. Price,
+J. I. Shah, Q. Tang and T. Tao, \emph{Primitive sets and von Mangoldt
+chains: Erd\H{o}s Problem \#1196 and beyond}, \arx{2605.00301} (2026).
+\bibitem{bad} E. Badalov, \emph{The critical exponent for 2-primitive sets with at most four prime factors}, preprint (2026), \doi{10.6084/m9.figshare.35188549}.
+\bibitem{bm} W. D. Banks and G. Martin, \emph{Optimal primitive sets with restricted primes}, Integers \textbf{13} (2013), A69. \arx{1301.0948}.
+\bibitem{two} T. H. Chan, J. D. Lichtman and C. Pomerance, \emph{A generalization of primitive sets and a conjecture of Erd\H os}, Discrete Anal. (2020), Paper No.~16, 13 pp. \doi{10.19086/da.17290}.
+\bibitem{clp} T. H. Chan, J. D. Lichtman and C. Pomerance, \emph{On the critical exponent for $k$-primitive sets}, Combinatorica \textbf{42} (2022), 729--747. \doi{10.1007/s00493-021-4695-2}.
+\bibitem{E} P. Erd\H{o}s, \emph{Note on sequences of integers no one of
+which is divisible by any other}, J. London Math. Soc. \textbf{10}
+(1935), 126--128.
+\bibitem{ESS} P.~Erd\H{o}s, A.~S\'ark\"ozy and E.~Szemer\'edi,
+\emph{On divisibility properties of sequences of integers},
+Colloq. Math. Soc. J\'anos Bolyai \textbf{2} (1970), 35--49.
+\bibitem{F} B. Farhi, \emph{Results and conjectures related to a
+conjecture of Erd\H{o}s concerning primitive sequences},
+Asian-Eur. J. Math. \textbf{16} (2023), no.~2, 2350018.
+\doi{10.1142/S1793557123500183}. Numbering from \arx{1709.08708v2} (2017).
+\bibitem{FO} P.~Flajolet and A.~Odlyzko,
+\emph{Singularity analysis of generating functions},
+SIAM J. Discrete Math. \textbf{3} (1990), 216--240,
+\href{https://doi.org/10.1137/0403019}{doi:10.1137/0403019}.
+\bibitem{GLW} O. Gorodetsky, J. D. Lichtman and M. D. Wong,
+\emph{On Erd\H{o}s sums of almost primes}, C. R. Math. Acad. Sci. Paris
+\textbf{362} (2024), 1571--1596. \doi{10.5802/crmath.650}.
+\bibitem{far} Y. Kaled, \emph{Sharp Erd\H{o}s sums on primitive sets},
+\href{https://github.com/yankaled/farhi-primitive-sets/releases/tag/v1.0.0}{v1.0.0, 13 December 2026},
+\href{https://github.com/yankaled/farhi-primitive-sets/tree/3c72cd72ff24400f63e89798d350d355384eeeb2}{manuscript and Lean sources, 3c72cd7}.
+\bibitem{kp} Y. Kaled, \emph{The critical exponents of $k$-primitive sets},
+\href{https://github.com/yankaled/k-primitive-sets/releases/tag/v1.0.0}{v1.0.0, 22 December 2026},
+\href{https://github.com/yankaled/k-primitive-sets/tree/25d2348cda0dbd11cb73d9165cd35f3356ff9afa}{manuscript and Lean sources, 25d2348}.
+\bibitem{kim} M. Kim, \emph{The sharp cutoff for the Erd\H{o}s sum of a primitive set},
+\href{https://hexagonmath.org/pdf/2612.10552v1}{Hexagon 2612.10552v1}.
+\bibitem{K} P.~Kucheriaviy,
+\emph{Erd\H{o}s inequality for primitive sets},
+J. Number Theory \textbf{280} (2026), 113--152,
+\href{https://arxiv.org/abs/2406.05896}{arXiv:2406.05896}.
+\bibitem{Laib} I. Laib, \emph{New proof and generalization of some results
+on translated sums over $k$-almost primes}, C. R. Math. Acad. Sci. Paris
+\textbf{362} (2024), 481--486. \doi{10.5802/crmath.552}.
+\bibitem{LDM} I. Laib, A. Derbal and R. Mechik, \emph{Somme translat\'ee
+sur des suites primitives et la conjecture d'Erd\H{o}s},
+C. R. Math. Acad. Sci. Paris \textbf{357} (2019), 413--417.
+\doi{10.1016/j.crma.2019.05.005}.
+\bibitem{LT} J. D. Lichtman, \emph{Translated sums of primitive sets},
+C. R. Math. Acad. Sci. Paris \textbf{360} (2022), 409--414.
+\doi{10.5802/crmath.285}. Corrected version \arx{2110.10146v2} (2023).
+\bibitem{LP} J. D. Lichtman, \emph{A proof of the Erd\H{o}s primitive
+set conjecture}, Forum Math. Pi \textbf{11} (2023), e18.
+\doi{10.1017/fmp.2023.16}.
+\bibitem{ma} A. Martinevski, \emph{Optimal levels of almost primes and monotone crossings of translated Erd\H{o}s sums},
+\href{https://hexagonmath.org/pdf/2612.10584v1}{Hexagon 2612.10584v1}.
+\bibitem{ps} P. P. Pach and Cs. S\'andor, \emph{Multiplicative bases and an Erd\H os problem}, Combinatorica \textbf{38} (2018), 1175--1203. \arx{1602.06724}.
+\bibitem{Padhi} J. S. Padhi, \emph{Monotonicity of Erd\H{o}s sums},
+\href{https://hexagonmath.org/pdf/2611.00215v1}{Hexagon 2611.00215v1} (2026).
+\bibitem{RS} J. B. Rosser and L. Schoenfeld,
+\emph{Approximate formulas for some functions of prime numbers},
+Illinois J. Math. \textbf{6} (1962), 64--94.
+\bibitem{Vas} S. Vaseghi, \emph{Prime extremality and stability for weighted
+primitive sets}, preprint (2026). \doi{10.5281/zenodo.24541057}.
+\end{thebibliography}
+\end{document}

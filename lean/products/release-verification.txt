@@ -1,0 +1,67 @@
+p=2  F(p) < 397/500 <= 794/1000 < p^(2/3)
+p=3  F(p) < 2629/1500 <= 1753/1000 < p^(2/3)
+p=5  F(p) < 81043/30000 <= 2702/1000 < p^(2/3)
+p=7  F(p) < 4567897/1260000 <= 3626/1000 < p^(2/3)
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+713e277bd5c265413976bf5131c9ffe8a7dc849bce392727373d4d73eca6f2fe KBins.lean
+70c33e9434713f9d08ad98279f5e1ba5779f2e5f215511c72455c03379501797 KLabel.lean
+a311f9d03f473c8d9d0412fa13eab01d923c8e06a464f8c7a8a2759f731caf4d KPay.lean
+d499b6217e191dab0e15cfcd0272f8267d29578099376536b3754032023d1108 KSupport.lean
+b1f9a70a747f23f1d6aac8b7f6d782925cf5072e263a0a1aca441e03d96288bc KSmall.lean
+82bc2b797e9c4dec77702c687d9127f24291994e2935425cddf6e9bb5c7178bf KGrowth.lean
+19bea7deda65d70ac82dc4735c32e8bb9be0612af616eee196c9748f009b18d9 KTerminal.lean
+4db55aa08a15c0ce1e2f50828a7afdb0ef120307ce649d28230dbd590ba66780 KRemove.lean
+396d54c39dfd57f5f453f8a2589f4998b0561a43e568211b4379ae95ea7cecf7 TwoPrimitive.lean
+'TwoPrimitive.two_primitive_inverse_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoPrimitive.two_primitive_inverse_sqrt (A : Finset ℕ) (h₁ : ∀ a ∈ A, 1 < a) (h₂ : ∀ a ∈ A, ∀ b ∈ A, a ∣ b → a = b)
+  (h₃ : ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ≠ b → a ≠ c → b ≠ c → ¬a ∣ b * c) :
+  ∑ a ∈ A, 1 / √↑a ≤ ∑ p ∈ A.biUnion Nat.primeFactors, 1 / √↑p ∧
+    (∑ a ∈ A, 1 / √↑a = ∑ p ∈ A.biUnion Nat.primeFactors, 1 / √↑p ↔ ∀ a ∈ A, Nat.Prime a)
+ef4a9c6b8302c9e8837e35e92b44ee56d1d4df17a47f54bed7e0010eceb75790 KFinal.lean
+KPrim.k_primitive_endpoint (k : ℕ) (hk : 2 ≤ k) (A : Finset ℕ) (ha : ∀ t ∈ A, 1 < t)
+  (hs : ∀ t ∈ A, ∀ B ⊆ A.erase t, #B ≤ k → ¬t ∣ ∏ b ∈ B, b) :
+  ∑ t ∈ A, ↑t ^ (-(↑k)⁻¹) ≤ ∑ p ∈ A.biUnion Nat.primeFactors, ↑p ^ (-(↑k)⁻¹)
+'KPrim.k_primitive_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+d9d0ed8871006c0606208dba107f06c67ac89440da0508cece708463121d7e12 KCutoff.lean
+KPrim.cutoff (k : ℕ) (hk : 2 ≤ k) (A : Set ℕ) (ha : ∀ t ∈ A, 1 < t)
+  (hs : ∀ t ∈ A, ∀ (B : Finset ℕ), (∀ b ∈ B, b ∈ A ∧ b ≠ t) → #B ≤ k → ¬t ∣ ∏ b ∈ B, b) (r : ℝ) (hr : (↑k)⁻¹ ≤ r)
+  (N : ℕ) [DecidablePred fun x => x ∈ A] :
+  ∑ t ∈ range (N + 1) with t ∈ A, ↑t ^ (-r) ≤ ∑ p ∈ range (N + 1) with Nat.Prime p, ↑p ^ (-r)
+'KPrim.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+83b90f1059096ee8b3d4fba1bfa9f9a06345627a35996b6fcbc6d84cd22e609a KStatement.lean
+KPrim.real_cutoff {k : ℕ} (hk : 2 ≤ k) {A : Set ℕ} (ha : Primitive k A) {r : ℝ} (hr : (↑k)⁻¹ ≤ r) : Dominates A r
+KPrim.strong_cutoff {k : ℕ} (hk : 2 ≤ k) {A : Set ℕ} (ha : Strong k A) {r : ℝ} (hr : (↑k)⁻¹ ≤ r) : Dominates A r
+KPrim.packing {k : ℕ} {A : Set ℕ} (ha : ∀ t ∈ A, 1 < t)
+  (hp :
+    ∀ t ∈ A,
+      (Nat.Prime t ∧ ∀ u ∈ A, u ≠ t → ¬t ∣ u) ∨
+        k < #t.primeFactors ∧ ∀ u ∈ A, u ≠ t → #(t.primeFactors ∩ u.primeFactors) ≤ 1) :
+  Strong k A
+'KPrim.real_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KPrim.strong_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KPrim.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+f6273d05945de31458c822b8ca4508cca636683f9185aae7734b98b942dba360 KStrict.lean
+5376ae87c7a698827bd42aa58fcb6a9296dc90285a52e4640ab6cdd601a60ab8 KEqual.lean
+'KPrim.endpoint_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+1a92361efe68832ebc370e6725a657907ec94a270014d1374ce0e3aed53e4077 KGrid.lean
+fe8646efa7f5e5f388ba56db31e4b8c21a0387d2a619018dc38ceeb67ab31b0d KLower.lean
+KPrim.critical_exponents (k : ℕ) (hk : 2 ≤ k) : tau k = 1 / ↑k ∧ tauStrong k = 1 / ↑k
+'KPrim.critical_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying declarations against their imports
+replaying KLower
+replaying KGrid
+replaying KEqual
+replaying KStrict
+replaying KStatement
+replaying KCutoff
+replaying KFinal
+replaying TwoPrimitive
+replaying KRemove
+replaying KTerminal
+replaying KGrowth
+replaying KSmall
+replaying KSupport
+replaying KPay
+replaying KLabel
+replaying KBins
+All 16 modules passed compilation and kernel replay.

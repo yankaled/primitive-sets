@@ -1,0 +1,29 @@
+Independent numerical verification
+The integer run used Python 3.12.3. The Arb scripts require python-flint 0.9.0.
+These messages are from external checks. The Lean proof uses its own interval program.
+
+python3 integer_grid.py
+PASS integer kernel tests
+PASS Whole.Grid.Elementary and Whole.Grid.Arithmetic: 5965 nodes, 22 shifts, 2838 pairs of clipped endpoint bounds.
+Maximum scaled deviation <= 0.499566700923236 at row 11 rank 111
+Maximum scaled interval width <= 0.000738942203037 at row 16 rank 128
+
+python3 grid_bounds.py
+PASS 5965 nodes, 22 shifts, 2838 interval enclosures.
+Maximum scaled deviation below 0.49949058597767687
+All entries are within 10^(-46) of the listed centers.
+
+python3 grid_data.py
+PASS 22 shifts x 129 ranks, scaled absolute error below 1 at scale 10^46.
+
+python3 large.py
+Uniform rough-layer bounds verified for prime m >= 11.
+
+python3 analytic_bounds.py
+Lemma 6 rational bounds passed for the analytic remainder and pole constants.
+
+python3 certify.py
+All three coefficient bounds and shift widths passed.
+m=3: finite layer tests passed through rank 128.
+m=5: finite layer tests passed through rank 128.
+m=7: finite layer tests passed through rank 128.

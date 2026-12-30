@@ -1,0 +1,146 @@
+p=2  F(p) < 397/500 <= 794/1000 < p^(2/3)
+p=3  F(p) < 2629/1500 <= 1753/1000 < p^(2/3)
+p=5  F(p) < 81043/30000 <= 2702/1000 < p^(2/3)
+p=7  F(p) < 4567897/1260000 <= 3626/1000 < p^(2/3)
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+713e277bd5c265413976bf5131c9ffe8a7dc849bce392727373d4d73eca6f2fe KBins.lean
+70c33e9434713f9d08ad98279f5e1ba5779f2e5f215511c72455c03379501797 KLabel.lean
+a311f9d03f473c8d9d0412fa13eab01d923c8e06a464f8c7a8a2759f731caf4d KPay.lean
+d499b6217e191dab0e15cfcd0272f8267d29578099376536b3754032023d1108 KSupport.lean
+b1f9a70a747f23f1d6aac8b7f6d782925cf5072e263a0a1aca441e03d96288bc KSmall.lean
+82bc2b797e9c4dec77702c687d9127f24291994e2935425cddf6e9bb5c7178bf KGrowth.lean
+19bea7deda65d70ac82dc4735c32e8bb9be0612af616eee196c9748f009b18d9 KTerminal.lean
+4db55aa08a15c0ce1e2f50828a7afdb0ef120307ce649d28230dbd590ba66780 KRemove.lean
+396d54c39dfd57f5f453f8a2589f4998b0561a43e568211b4379ae95ea7cecf7 TwoPrimitive.lean
+'TwoPrimitive.two_primitive_inverse_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoPrimitive.two_primitive_inverse_sqrt (A : Finset ℕ) (h₁ : ∀ a ∈ A, 1 < a) (h₂ : ∀ a ∈ A, ∀ b ∈ A, a ∣ b → a = b)
+  (h₃ : ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ≠ b → a ≠ c → b ≠ c → ¬a ∣ b * c) :
+  ∑ a ∈ A, 1 / √↑a ≤ ∑ p ∈ A.biUnion Nat.primeFactors, 1 / √↑p ∧
+    (∑ a ∈ A, 1 / √↑a = ∑ p ∈ A.biUnion Nat.primeFactors, 1 / √↑p ↔ ∀ a ∈ A, Nat.Prime a)
+ef4a9c6b8302c9e8837e35e92b44ee56d1d4df17a47f54bed7e0010eceb75790 KFinal.lean
+KPrim.k_primitive_endpoint (k : ℕ) (hk : 2 ≤ k) (A : Finset ℕ) (ha : ∀ t ∈ A, 1 < t)
+  (hs : ∀ t ∈ A, ∀ B ⊆ A.erase t, #B ≤ k → ¬t ∣ ∏ b ∈ B, b) :
+  ∑ t ∈ A, ↑t ^ (-(↑k)⁻¹) ≤ ∑ p ∈ A.biUnion Nat.primeFactors, ↑p ^ (-(↑k)⁻¹)
+'KPrim.k_primitive_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+d9d0ed8871006c0606208dba107f06c67ac89440da0508cece708463121d7e12 KCutoff.lean
+KPrim.cutoff (k : ℕ) (hk : 2 ≤ k) (A : Set ℕ) (ha : ∀ t ∈ A, 1 < t)
+  (hs : ∀ t ∈ A, ∀ (B : Finset ℕ), (∀ b ∈ B, b ∈ A ∧ b ≠ t) → #B ≤ k → ¬t ∣ ∏ b ∈ B, b) (r : ℝ) (hr : (↑k)⁻¹ ≤ r)
+  (N : ℕ) [DecidablePred fun x => x ∈ A] :
+  ∑ t ∈ range (N + 1) with t ∈ A, ↑t ^ (-r) ≤ ∑ p ∈ range (N + 1) with Nat.Prime p, ↑p ^ (-r)
+'KPrim.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+83b90f1059096ee8b3d4fba1bfa9f9a06345627a35996b6fcbc6d84cd22e609a KStatement.lean
+KPrim.real_cutoff {k : ℕ} (hk : 2 ≤ k) {A : Set ℕ} (ha : Primitive k A) {r : ℝ} (hr : (↑k)⁻¹ ≤ r) : Dominates A r
+KPrim.strong_cutoff {k : ℕ} (hk : 2 ≤ k) {A : Set ℕ} (ha : Strong k A) {r : ℝ} (hr : (↑k)⁻¹ ≤ r) : Dominates A r
+KPrim.packing {k : ℕ} {A : Set ℕ} (ha : ∀ t ∈ A, 1 < t)
+  (hp :
+    ∀ t ∈ A,
+      (Nat.Prime t ∧ ∀ u ∈ A, u ≠ t → ¬t ∣ u) ∨
+        k < #t.primeFactors ∧ ∀ u ∈ A, u ≠ t → #(t.primeFactors ∩ u.primeFactors) ≤ 1) :
+  Strong k A
+'KPrim.real_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KPrim.strong_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KPrim.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+f6273d05945de31458c822b8ca4508cca636683f9185aae7734b98b942dba360 KStrict.lean
+5376ae87c7a698827bd42aa58fcb6a9296dc90285a52e4640ab6cdd601a60ab8 KEqual.lean
+'KPrim.endpoint_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+1a92361efe68832ebc370e6725a657907ec94a270014d1374ce0e3aed53e4077 KGrid.lean
+fe8646efa7f5e5f388ba56db31e4b8c21a0387d2a619018dc38ceeb67ab31b0d KLower.lean
+KPrim.critical_exponents (k : ℕ) (hk : 2 ≤ k) : tau k = 1 / ↑k ∧ tauStrong k = 1 / ↑k
+'KPrim.critical_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+4d77b69260354414ad01b8f571c55a0d37d844c0cad66442a5ecc424d2902c02 PaperAudit.lean
+def KPrim.Primitive : ℕ → Set ℕ → Prop :=
+fun k A => (∀ t ∈ A, 1 < t) ∧ ∀ t ∈ A, ∀ (B : Finset ℕ), (∀ b ∈ B, b ∈ A ∧ b ≠ t) → #B ≤ k → ¬t ∣ ∏ b ∈ B, b
+def KPrim.Strong : ℕ → Set ℕ → Prop :=
+fun k A => (∀ t ∈ A, 1 < t) ∧ ∀ t ∈ A, ∀ (B : Multiset ℕ), (∀ b ∈ B, b ∈ A ∧ b ≠ t) → B.card ≤ k → ¬t ∣ B.prod
+def KPrim.through : Set ℕ → ℝ → Finset ℕ :=
+fun A x => {x ∈ range (⌊x⌋₊ + 1) | x ∈ A}
+KPrim.mem_through {n : ℕ} {A : Set ℕ} {x : ℝ} (hx : 0 ≤ x) : n ∈ through A x ↔ n ∈ A ∧ ↑n ≤ x
+def KPrim.Dominates : Set ℕ → ℝ → Prop :=
+fun A r => ∀ (x : ℝ), 2 ≤ x → ∑ t ∈ through A x, ↑t ^ (-r) ≤ ∑ p ∈ through {p | Nat.Prime p} x, ↑p ^ (-r)
+def KPrim.tau : ℕ → ℝ :=
+fun k => sInf {r | ∀ (A : Set ℕ), Primitive k A → Dominates A r}
+def KPrim.tauStrong : ℕ → ℝ :=
+fun k => sInf {r | ∀ (A : Set ℕ), Strong k A → Dominates A r}
+def KPrim.safe : Finset ℕ → (ℕ → ℕ) → ℕ → ℕ → Prop :=
+fun S n i h => ∀ U ⊆ S.erase i, #U ≤ h → ¬n i ∣ ∏ j ∈ U, n j
+def KPrim.holders : Finset ℕ → (ℕ → ℕ) → ℕ → ℕ → Finset ℕ :=
+fun S n t p => {i ∈ S.erase t | p ∣ n i}
+def KPrim.Owner : Finset ℕ → (ℕ → ℕ) → ℕ → ℕ → ℕ → Prop :=
+fun S n k t p =>
+  Nat.Prime p ∧ p ∣ n t ∧ #(holders S n t p) < k ∧ ∑ i ∈ holders S n t p, (n i).factorization p < (n t).factorization p
+KPrim.Paper.theorem1 (k : ℕ) (hk : 2 ≤ k) (T : Finset ℕ) (ht : ∀ t ∈ T, 1 < t)
+  (hs : ∀ t ∈ T, ∀ U ⊆ T.erase t, #U ≤ k → ¬t ∣ ∏ u ∈ U, u) :
+  ∑ t ∈ T, ↑t ^ (-(↑k)⁻¹) ≤ ∑ p ∈ T.biUnion Nat.primeFactors, ↑p ^ (-(↑k)⁻¹) ∧
+    (∑ t ∈ T, ↑t ^ (-(↑k)⁻¹) = ∑ p ∈ T.biUnion Nat.primeFactors, ↑p ^ (-(↑k)⁻¹) ↔ ∀ t ∈ T, Nat.Prime t)
+'KPrim.Paper.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+KPrim.Paper.corollary2 (k : ℕ) (hk : 2 ≤ k) :
+  (∀ (r : ℝ), (∀ (T : Set ℕ), Primitive k T → Dominates T r) ↔ 1 / ↑k ≤ r) ∧
+    (∀ (r : ℝ), (∀ (T : Set ℕ), Strong k T → Dominates T r) ↔ 1 / ↑k ≤ r) ∧ tau k = 1 / ↑k ∧ tauStrong k = 1 / ↑k
+'KPrim.Paper.corollary2' depends on axioms: [propext, Classical.choice, Quot.sound]
+KPrim.Paper.lemma3 (I : Finset ℕ) (n : ℕ → ℕ) (k t h : ℕ) (hn : ∀ j ∈ I, 1 < n j) (ht : t ∈ I) (hh : 0 < h) (hk : h ≤ k)
+  (hs : safe I n t h) (hno : ∀ (p : ℕ), ¬Owner I n k t p) :
+  ∃ d,
+    1 < d ∧
+      d ∣ n t ∧
+        ¬Nat.Prime d ∧
+          ↑(n t) ^ (-(↑h)⁻¹) ≤ ↑d.minFac ^ (1 - (↑k)⁻¹) / ↑d ∧
+            ∀ u ∈ I, u ≠ t → d ∣ n u → ∀ (p : ℕ), Nat.Prime p → p ∣ d → (n u).factorization p < (n t).factorization p
+'KPrim.Paper.lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+KPrim.Paper.lemma4 (p : ℕ) (hp : Nat.Prime p) (b : ℝ) (hb : 2 / 3 ≤ b) (E : Finset ℕ) (he : ∀ e ∈ E, 1 < e)
+  (hs : ∀ e ∈ E, ∀ (q : ℕ), Nat.Prime q → q ∣ e → q ≤ p)
+  (ha : ∀ e ∈ E, ∀ f ∈ E, e.primeFactors = f.primeFactors → e ∣ f → e = f) : ∑ e ∈ E, ↑e.minFac ^ b / ↑e < ↑p ^ b
+'KPrim.Paper.lemma4' depends on axioms: [propext, Classical.choice, Quot.sound]
+100311b939230edc0aeef9ee7a44014adc9609b1f2275515e396f252f1cdddbe ShiftedBase.lean
+6fd93042e93ef081841cb656fd064bf0e32a77a74b1f295d1593ceeda725bc51 ShiftedLower.lean
+091964909ef2c3387124d09011005a0bba77e13fff958b3c9893491aed580a26 ShiftedAudit.lean
+def KPrim.Primitive : ℕ → Set ℕ → Prop :=
+fun k A => (∀ t ∈ A, 1 < t) ∧ ∀ t ∈ A, ∀ (B : Finset ℕ), (∀ b ∈ B, b ∈ A ∧ b ≠ t) → B.card ≤ k → ¬t ∣ ∏ b ∈ B, b
+def KPrim.Strong : ℕ → Set ℕ → Prop :=
+fun k A => (∀ t ∈ A, 1 < t) ∧ ∀ t ∈ A, ∀ (B : Multiset ℕ), (∀ b ∈ B, b ∈ A ∧ b ≠ t) → B.card ≤ k → ¬t ∣ B.prod
+def KPrim.through : Set ℕ → ℝ → Finset ℕ :=
+fun A x => {x ∈ Finset.range (⌊x⌋₊ + 1) | x ∈ A}
+def KPrim.shifted : ℝ → ℝ → ℕ → ℝ :=
+fun s h n => ↑n ^ (-s) / (Real.log ↑n + h)
+def KPrim.ShiftedDominates : Set ℕ → ℝ → ℝ → Prop :=
+fun A s h =>
+  ∀ (x : ℝ),
+    2 ≤ x → ∑ t ∈ KPrim.through A x, KPrim.shifted s h t ≤ ∑ p ∈ KPrim.through {p | Nat.Prime p} x, KPrim.shifted s h p
+KPrim.shifted_cutoff {k : ℕ} (hk : 2 ≤ k) {A : Set ℕ} (ha : KPrim.Primitive k A) {s h : ℝ} (hh : 0 ≤ h)
+  (hs : (↑k)⁻¹ ≤ s) : KPrim.ShiftedDominates A s h
+KPrim.shifted_required {k : ℕ} (hk : 1 ≤ k) {s h : ℝ} (hh : 0 ≤ h)
+  (hu : ∀ (A : Set ℕ), KPrim.Strong k A → KPrim.ShiftedDominates A s h) : (↑k)⁻¹ ≤ s
+KPrim.shifted_ordinary_iff {k : ℕ} (hk : 2 ≤ k) (s : ℝ) {h : ℝ} (hh : 0 ≤ h) :
+  (∀ (A : Set ℕ), KPrim.Primitive k A → KPrim.ShiftedDominates A s h) ↔ (↑k)⁻¹ ≤ s
+KPrim.shifted_strong_iff {k : ℕ} (hk : 2 ≤ k) (s : ℝ) {h : ℝ} (hh : 0 ≤ h) :
+  (∀ (A : Set ℕ), KPrim.Strong k A → KPrim.ShiftedDominates A s h) ↔ (↑k)⁻¹ ≤ s
+KPrim.shifted_one_fails {s h : ℝ} (hs : s < 1) (hh : 0 ≤ h) : ∃ A, KPrim.Strong 1 A ∧ ¬KPrim.ShiftedDominates A s h
+'KPrim.shifted_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KPrim.shifted_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KPrim.shifted_ordinary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KPrim.shifted_strong_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KPrim.shifted_one_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The original concurrent replay stopped on a file read error in Mathlib.Tactic.UnsetOption.
+The compiled files were retained. The serial replay below uses these same files, one module per process.
+
+replaying ShiftedAudit
+replaying ShiftedLower
+replaying ShiftedBase
+replaying PaperAudit
+replaying KLower
+replaying KGrid
+replaying KEqual
+replaying KStrict
+replaying KStatement
+replaying KCutoff
+replaying KFinal
+replaying TwoPrimitive
+replaying KRemove
+replaying KTerminal
+replaying KGrowth
+replaying KSmall
+replaying KSupport
+replaying KPay
+replaying KLabel
+replaying KBins
+All 20 modules passed compilation and kernel replay.

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying research manuscript when using these proofs."
+title: "Extremal sums over primitive and k-primitive sets"
+authors:
+  - family-names: "Kaled"
+    given-names: "Yan"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0000-0002-4803-1784"
+version: "1.0.0"
+date-released: 2026-12-30
+repository-code: "https://github.com/yankaled/primitive-sets"
+keywords:
+  - "primitive sets"
+  - "Erdős sums"
+  - "critical exponents"
+  - "formal verification"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: "Kaled"
+      given-names: "Yan"
+      orcid: "https://orcid.org/0000-0002-4803-1784"
+  title: "Extremal sums over primitive and k-primitive sets"
+  year: 2026
+  month: 12
+  license: CC-BY-4.0

@@ -1,0 +1,115 @@
+Restricted ranks, crossings and the ordinary cutoff comparison
+Lean modules checked against the kernel certificate and the original pinned imports.
+Lean (version 4.29.0, arm64-apple-darwin24.6.0, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)
+Pinned mathlib 8a178386ffc0f5fef0b77738bb5449d50efeea95
+
+PASS RangeBase f21b6fc3ca4d53f899e36180d0c533f40751892cdda31f446ffe27a7575ba938
+PASS RangeIdeal 1e02c081b08248df9379bda420ec5e6e482322556c9d8a34bebd18a25548f468
+PASS RangeShift 9f1f71487e7520df2a08f9b68e4f9ec4d0f10bcb5f76f16c174be445a8f714b9
+PASS RangePad c569e71e70575f4e30fa1425f41b322bad84f491919a40e43d596bb2773aa07b
+PASS BandCore e30ee49ac63b9ac8be64f886e04f3857e6caf3b5121aaf1860c1b08ca8c5735c
+PASS Band 97b513c6e04d00d7bf508f0f90a634821acf1184ede0be73bee90205f6da9066
+PASS TheoremTwo f4b4d6d3a40bd4c418dda19903bdbf610797fda5f913c1f87782caadb1ae88d7
+PASS CrossingBase 254fdcdd7df47426093bde115d346fb2662843e4d196aa9023ea78bc74bafa5c
+PASS Crossing 5c0447fc1f7812ea8e9b7aece2533997902e5eb8648cf23ada671e5316158baf
+PASS ExtensionAudit 2cc6d37ac2bef9d7c4b35033da0b72edc2d2439369945a7da9bdfee8d70c7c64
+PASS Ordinary 2085481784cc4d4abe7a01442335244e9df45ff4bf13ce6e68f8473522fb6753
+PASS OrdinaryAudit 564ca0def20e255ae7c05d0dfdaa45ef2e8c4c7865a842b1d6d44d15810fa9a0
+
+Independent replay of the new declarations with leanchecker
+replaying OrdinaryAudit
+replaying Ordinary
+replaying ExtensionAudit
+replaying Crossing
+replaying CrossingBase
+replaying TheoremTwo
+replaying Band
+replaying BandCore
+replaying RangePad
+replaying RangeShift
+replaying RangeIdeal
+replaying RangeBase
+
+ExtensionAudit.lean
+
+def Whole.RangeOpt.allowed : ℕ → ℕ → ℕ → Set ℕ :=
+fun p a N => {n | n ≠ 0 ∧ a ≤ Whole.rank n ∧ Whole.rank n ≤ N ∧ ∀ (q : ℕ), Nat.Prime q → q ∣ n → p ≤ q}
+def Whole.RangeOpt.WinsOn : ℕ → ℕ → ℕ → (ℕ → ℝ) → Set ℕ → Prop :=
+fun p a N w A =>
+  Whole.Primitive A ∧
+    A ⊆ Whole.RangeOpt.allowed p a N ∧
+      ∀ (B : Set ℕ), Whole.Primitive B → B ⊆ Whole.RangeOpt.allowed p a N → Whole.mass w B ≤ Whole.mass w A
+def Whole.Seven.Meets : ℝ → ℕ → ℝ → Prop :=
+fun s j h => 0 < h ∧ Whole.U 2 j s h = Whole.U 2 1 s h
+def Whole.Seven.Eligible : (s : ℝ) → 1 < s → ℕ → Prop :=
+fun s hs j => 2 ≤ j ∧ j ≤ Whole.J s hs ∧ Whole.P 2 s 1 < Whole.P 2 s j
+def Whole.Eight.crossings : ℝ → Set ℝ :=
+fun s =>
+  {h |
+    0 < h ∧
+      ∃ (hs : 1 < s), ∃ j, 2 ≤ j ∧ j ≤ Whole.J s hs ∧ Whole.P 2 s 1 < Whole.P 2 s j ∧ Whole.U 2 j s h = Whole.U 2 1 s h}
+Whole.Verified.theorem_two {p a N : ℕ} {s h : ℝ} (hp : Nat.Prime p) (ha : 1 ≤ a) (han : a ≤ N) (hs : 1 ≤ s)
+  (hh : 0 ≤ h) :
+  (∃ A, Whole.RangeOpt.WinsOn p a N (Whole.wt s h) A) ∧
+    ∀ (A : Set ℕ), Whole.RangeOpt.WinsOn p a N (Whole.wt s h) A → ∃ j, a ≤ j ∧ j ≤ N ∧ A = Whole.rough p j
+Whole.Verified.ordinary_band {a N : ℕ} {s h : ℝ} (ha : 1 ≤ a) (han : a ≤ N) (hs : 1 ≤ s) (hh : 0 ≤ h) :
+  (∃ A, Whole.RangeOpt.WinsOn 2 a N (Whole.wt s h) A) ∧
+    ∀ (A : Set ℕ), Whole.RangeOpt.WinsOn 2 a N (Whole.wt s h) A → ∃ j, a ≤ j ∧ j ≤ N ∧ A = Whole.layer j
+Whole.Verified.corollary_seven {s : ℝ} (hs : 1 < s) :
+  (∀ (j : ℕ), Whole.Seven.Eligible s hs j → ∃! h, Whole.Seven.Meets s j h) ∧
+    (Whole.Eight.crossings s).Finite ∧
+      (∀ (h : ℝ), 0 ≤ h → (Whole.Wins (Whole.wt s h) (Whole.layer 1) ↔ ∀ v ∈ Whole.Eight.crossings s, h ≤ v)) ∧
+        ((Whole.Eight.crossings s).Nonempty →
+          IsLeast (Whole.Eight.crossings s) (Whole.Eight.threshold s) ∧
+            (∀ (h : ℝ), 0 ≤ h → (Whole.Wins (Whole.wt s h) (Whole.layer 1) ↔ h ≤ Whole.Eight.threshold s)) ∧
+              ∀ (A : Set ℕ),
+                Whole.Wins (Whole.wt s (Whole.Eight.threshold s)) A ↔
+                  A = Whole.layer 1 ∨
+                    ∃ j,
+                      Whole.Seven.Eligible s hs j ∧ Whole.Seven.Meets s j (Whole.Eight.threshold s) ∧ A = Whole.layer j)
+'Whole.RangeOpt.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.RangeOpt.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.RangeOpt.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.RangeOpt.band_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.Verified.theorem_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.Verified.ordinary_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.Seven.large_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.Seven.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.Seven.at_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.Seven.one_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.Seven.prime_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.Seven.winners_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.Verified.corollary_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+OrdinaryAudit.lean
+
+def Whole.Ordinary.primes : Set ℕ :=
+{p | Nat.Prime p}
+def Whole.Ordinary.interval : ℝ → Set ℕ :=
+fun x => {n | 2 ≤ n ∧ ↑n ≤ x}
+def Whole.Ordinary.Dominates : (ℕ → ℝ) → Prop :=
+fun w =>
+  ∀ (x : ℝ),
+    2 ≤ x →
+      ∀ (A : Set ℕ),
+        Whole.Primitive A →
+          Whole.mass w (A ∩ Whole.Ordinary.interval x) ≤
+            Whole.mass w (Whole.Ordinary.primes ∩ Whole.Ordinary.interval x)
+Whole.Ordinary.finite_interval (x : ℝ) : (Whole.Ordinary.interval x).Finite
+Whole.Ordinary.cutoff_iff {w : ℕ → ℝ} (hw : Summable w) : Whole.Ordinary.Dominates w ↔ Whole.Wins w (Whole.layer 1)
+Whole.Verified.ordinary_cutoff_iff {s h : ℝ} (hs : 1 < s) (hh : 0 ≤ h) :
+  Whole.Ordinary.Dominates (Whole.wt s h) ↔ Whole.Wins (Whole.wt s h) (Whole.layer 1)
+Whole.Verified.ordinary_cutoff {s : ℝ} (hs : 1 < s) :
+  ((Whole.Eight.crossings s).Nonempty ↔ Whole.P 2 s 1 < Whole.P 2 s 2) ∧
+    (∀ (h : ℝ), 0 ≤ h → (Whole.Ordinary.Dominates (Whole.wt s h) ↔ ∀ v ∈ Whole.Eight.crossings s, h ≤ v)) ∧
+      (Whole.P 2 s 2 ≤ Whole.P 2 s 1 → ∀ (h : ℝ), 0 ≤ h → Whole.Ordinary.Dominates (Whole.wt s h)) ∧
+        (Whole.P 2 s 1 < Whole.P 2 s 2 →
+          IsLeast (Whole.Eight.crossings s) (Whole.Eight.threshold s) ∧
+            ∀ (h : ℝ), 0 ≤ h → (Whole.Ordinary.Dominates (Whole.wt s h) ↔ h ≤ Whole.Eight.threshold s))
+'Whole.Ordinary.finite_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.Ordinary.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.Ordinary.truncated_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.Ordinary.cutoff_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.Ordinary.crossings_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.Verified.ordinary_cutoff_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.Verified.ordinary_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
