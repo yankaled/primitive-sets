@@ -1,0 +1,81 @@
+version: v0.4
+project:
+  name: Sharp prime comparisons for k-primitive sets
+  description: >-
+    For an integer k ≥ 2, a k-primitive set consists of integers greater than one
+    such that no member divides a product of at most k distinct other members.
+    At every real cutoff x ≥ 2, compare the sum of n^(−s) over the members up to x
+    with the sum over primes up to x. The prime sum dominates for all such sets
+    and cutoffs exactly when s ≥ 1/k. The same threshold holds if the forbidden
+    products allow repetitions, and for either convention when each weight is
+    divided by log n + h for any fixed h ≥ 0. At s = 1/k the unshifted power
+    sum of a finite set is bounded by the sum over its distinct supporting primes,
+    with equality exactly for sets of primes.
+  authors: [Yan Kaled]
+  responsible_maintainers: [Yan Kaled]
+  license: CC-BY-4.0
+sources:
+  - title: Extremal sums over primitive and k-primitive sets
+    authors: [Yan Kaled]
+    id: https://github.com/yankaled/primitive-sets/blob/8a5164cfd580062faacb32768fab97a76ac2175d/primitive-sets.pdf
+    type: paper
+    location: Theorem 1.1 (product case and obstruction below one), Theorem 3.1 and Corollary 3.2
+    relationship: formalizes
+    author_endorsement: participated
+  - title: The critical exponents of k-primitive sets
+    authors: [Yan Kaled]
+    id: https://github.com/yankaled/k-primitive-sets/tree/25d2348cda0dbd11cb73d9165cd35f3356ff9afa
+    type: paper
+    relationship: adapts
+    note: Earlier version of the pure power argument incorporated into Section 3.
+  - title: On the critical exponent for k-primitive sets
+    authors: [T. H. Chan, J. D. Lichtman, C. Pomerance]
+    id: https://doi.org/10.1007/s00493-021-4695-2
+    type: paper
+    relationship: background
+    note: Section 1 poses the critical exponent question. Theorems 2 and 4 give bounds.
+  - title: A generalization of primitive sets and a conjecture of Erdős
+    authors: [T. H. Chan, J. D. Lichtman, C. Pomerance]
+    id: https://doi.org/10.19086/da.17290
+    type: paper
+    relationship: background
+    note: Earlier bounds for k = 2 and the removal method.
+  - title: Multiplicative bases and an Erdős problem
+    authors: [P. P. Pach, Cs. Sándor]
+    id: https://arxiv.org/abs/1602.06724
+    type: paper
+    relationship: background
+    note: Greedy grouping of prime factors in the proof of Theorem 1.
+  - title: The critical exponent for 2-primitive sets with at most four prime factors
+    authors: [E. Badalov]
+    id: https://doi.org/10.6084/m9.figshare.35188549
+    type: paper
+    relationship: background
+    note: Restricted case of the support inequality.
+related_formalizations:
+  - id: https://github.com/yankaled/primitive-sets/tree/8a5164cfd580062faacb32768fab97a76ac2175d/lean/products
+    relationship: adapts
+    note: Port of the released product proofs to Lean 4.37.1 with public modules and standalone statements.
+  - id: https://github.com/yankaled/k-primitive-sets/tree/25d2348cda0dbd11cb73d9165cd35f3356ff9afa
+    relationship: builds-on
+    note: Earlier Lean development for the pure power problem.
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11B83, 11N25]
+status:
+  scope: The five theorems in Solution.lean cover the product problem and the obstruction at k = 1 below one. The other ordinary primitive-set results are outside this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Codex developed mathematical arguments, drafted text, wrote Lean proofs, tested the proofs with Lean and Mathlib, and prepared the module port and Comparator statements.
+      prompting_notes: Yan Kaled directed the research, requested generalizations and proof checks, and selected the results for publication.
+  notes: The text and proof code were primarily AI-generated. Exact model versions for the full development are not recorded here.
+fidelity:
+  divergences: The lower bound uses Chebyshev estimates and a change of exponent on a tail instead of selecting primes in a dyadic interval via the prime number theorem. The cutoffs and exponent ranges agree.
+review:
+  status: self-assessed
+  notes: The author reports checking and understanding some parts of the paper. Codex compared the selected statements with the manuscript and checked their Lean axiom dependencies. No independent human review is claimed.
